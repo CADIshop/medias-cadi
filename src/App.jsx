@@ -77,7 +77,6 @@ function GrosoresSection() {
    <div className="mt-8 grid gap-4 md:mt-11 md:grid-cols-2 md:gap-6">
     {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.5rem] border border-[#0F3D47]/10 bg-white/70 shadow-[0_12px_35px_rgba(15,61,71,.04)]">
      <div className="relative h-[225px] overflow-hidden bg-[#E8F0F2] sm:h-[270px] md:h-[300px]">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-4 top-2 text-[clamp(100px,18vw,190px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.045]">{i===0?'01':'02'}</div>
       <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
 
      </div>
@@ -89,6 +88,25 @@ function GrosoresSection() {
      </div>
     </motion.article>)}
    </div>
+  </div>
+ </section>;
+}
+function ModelosMobile() {
+ const [selected,setSelected]=useState(0);
+ return <section aria-label="Modelos de medias" className="bg-[#F4F8FA] px-5 py-10 text-[#0F3D47] md:hidden">
+  <p className="text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70">Nuestros modelos</p>
+  <h2 className="mt-2 text-4xl font-black leading-none tracking-[-.06em]">Modelos de medias</h2>
+  <p className="mt-3 text-sm leading-relaxed">Selecciona un modelo para conocer sus características.</p>
+  <div aria-label="Selecciona el modelo" className="mt-6 flex flex-wrap gap-2">
+   {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className={`rounded-full border px-3 py-2 text-xs font-bold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47] ${selected===i?'border-[#C9A66B] bg-[#C9A66B] text-[#0F3D47]':'border-[#0F3D47]/20 bg-white/70 text-[#0F3D47]'}`}>{name}</button>)}
+  </div>
+  <div className="relative mt-5 aspect-[4/5] max-h-[430px] overflow-hidden rounded-2xl bg-[#E7EEF0]">
+   {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
+  </div>
+  <div className="mt-5" aria-live="polite" aria-atomic="true">
+   <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
+   <h3 className="mt-1 text-3xl font-black tracking-[-.05em]">{models[selected][0]}</h3>
+   <p className="mt-2 text-sm leading-relaxed">{models[selected][1]}</p>
   </div>
  </section>;
 }
@@ -126,7 +144,7 @@ function ModelosScroll() {
   window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-82+available*p,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  };
  return (
- <section ref={section} id="modelos" aria-label="Modelos de medias" className="relative h-[calc(100svh+850px)] scroll-mt-[82px] bg-[#F4F8FA] md:h-[410vh] md:min-h-[2300px]">
+ <section ref={section} aria-label="Modelos de medias con desplazamiento" className="relative hidden bg-[#F4F8FA] md:block md:h-[410vh] md:min-h-[2300px]">
   <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden">
    <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
     <div className="self-center">
@@ -205,7 +223,7 @@ export default function CadiTextil(){
  </motion.div>
  </div></section>
  <FabricationCarousel/>
- <ModelosScroll/>
+ <div id="modelos" className="scroll-mt-[82px]"><ModelosMobile/><ModelosScroll/></div>
  <GrosoresSection/>
  <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.14), transparent 40%), radial-gradient(ellipse at 94% 85%, rgba(15,61,71,.10), transparent 48%), linear-gradient(145deg,#F4F8FA,#EAF2F4)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(100px,20vw,330px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">COTIZA</div>
