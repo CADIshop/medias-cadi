@@ -182,7 +182,7 @@ export default function CadiTextil(){
     <p className="mb-2 text-xs font-black uppercase tracking-[.22em] text-[#0F3D47]/70 md:mb-4">FABRICAMOS PARA TU MARCA</p>
     <h2 className="text-4xl font-black leading-[.98] tracking-[-.065em] sm:text-5xl md:text-[clamp(46px,5vw,75px)]">Cotiza<br/><span className="text-[#0F3D47]/60">tu pedido.</span></h2>
     <p className="mt-3 max-w-sm text-base leading-snug md:mt-5 md:max-w-xs md:leading-relaxed">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
-    <div className="mt-5 h-[3px] w-16 rounded-full bg-[#C9A66B] md:mt-8"/>
+    <div className="mt-5 hidden h-[3px] w-16 rounded-full bg-[#C9A66B] md:mt-8 md:block"/>
     <div className="mt-4 hidden gap-2 text-sm md:mt-7 md:grid md:gap-3">
      <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
@@ -213,7 +213,8 @@ export default function CadiTextil(){
     <button type="submit" disabled={!data.unidad||!data.cantidad||!data.fabricacion} className={`${button} min-h-12 rounded-xl text-base disabled:cursor-not-allowed disabled:opacity-45 sm:col-span-2`}>Solicitar cotización por WhatsApp <span aria-hidden="true">↗</span></button>
     <p className="text-center text-xs text-[#0F3D47]/65 sm:col-span-2">La cantidad es aproximada; podrás confirmarla al solicitar tu cotización.</p>
    </form>
-       <div className="mt-1 grid gap-2 px-1 text-sm md:hidden">
+       <div className="mt-2 h-[3px] w-16 rounded-full bg-[#C9A66B] md:hidden"/>
+   <div className="mt-1 grid gap-2 px-1 text-sm md:hidden">
      <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
      <span>Perú</span>
