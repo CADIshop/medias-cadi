@@ -73,9 +73,88 @@ function FabricationCarousel() {
    </div>
  </section>;
 }
+
+const modelImages = [
+ '/modelo-taloneras.webp',
+ '/modelo-tobilleras.webp',
+ '/modelo-quarter-2-4.webp',
+ '/modelo-crew-3-4.webp',
+ '/modelo-futsaleras.webp',
+];
+function ModelosScroll() {
+ const section = useRef(null);
+ const [active,setActive] = useState(0);
+ const [progress,setProgress] = useState(0);
+ const visible = useRef(0);
+ useEffect(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  const update = () => {
+   frame = 0;
+   const el=section.current;
+   if(!el) return;
+   const view=Math.max(300,window.innerHeight-82);
+   const total=Math.max(1,el.offsetHeight-view);
+   const start=el.getBoundingClientRect().top-82;
+   const p=Math.max(0,Math.min(1,-start/total));
+   setProgress(p);
+   const step=Math.min(models.length-1,Math.floor((p+0.00001)*models.length));
+   if(visible.current!==step) {visible.current=step;setActive(step);}
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  update();
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(frame)cancelAnimationFrame(frame);};
+ },[]);
+ const navigate=(index)=>{
+  const el=section.current;if(!el)return;
+  const view=Math.max(300,window.innerHeight-82);
+  const available=Math.max(1,el.offsetHeight-view);
+  const p=(index+0.35)/models.length;
+  window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-82+available*p,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ };
+ return (
+ <section ref={section} id="modelos" aria-label="Modelos de medias" className="relative scroll-mt-[82px] bg-[#F4F8FA]" style={{height:'max(2300px, 410vh)'}}>
+  <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden">
+   <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
+    <div className="self-center">
+     <p className="mb-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs">02 / Nuestros modelos</p>
+     <h2 className="text-[clamp(24px,3.3vw,53px)] font-black leading-[.99] tracking-[-.06em]">Modelos<br/>de medias</h2>
+     <p className="mt-3 hidden max-w-[200px] text-sm leading-relaxed md:block">Descubre la altura ideal para tu producto.</p>
+     <div className="relative mt-6 pl-4 md:mt-9 md:pl-6">
+      <div aria-hidden="true" className="absolute bottom-[16px] left-[5px] top-[16px] w-[2px] bg-[#0F3D47]/20 md:left-[9px]"/>
+      <div aria-hidden="true" className="absolute left-[5px] top-[16px] w-[2px] bg-[#F59E7B] transition-[height] duration-200 md:left-[9px]" style={{height:`calc((100% - 32px) * ${progress})`}}/>
+      {models.map(([name],i)=>(
+       <button key={name} type="button" onClick={()=>navigate(i)} aria-current={active===i?'step':undefined} className="relative flex min-h-12 w-full items-center py-2 text-left md:min-h-[68px]">
+        <span aria-hidden="true" className={`absolute -left-[14px] h-[13px] w-[13px] rounded-full border-2 md:-left-[20px] md:h-[20px] md:w-[20px] ${active===i?'border-[#F59E7B] bg-[#F59E7B] shadow-[0_0_0_4px_#F59E7B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
+        <span className={`rounded-full px-2 py-1 text-[11px] font-bold leading-tight transition-all md:px-3 md:py-2 md:text-sm ${active===i?'bg-[#F59E7B] text-[#0F3D47]':'text-[#0F3D47]/75 hover:text-[#0F3D47]'}`}>{name}</span>
+       </button>
+      ))}
+     </div>
+    </div>
+    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#fff] md:col-start-2 md:h-[min(75svh,700px)]">
+      <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 p-4 text-6xl font-black tracking-[-.07em] text-[#0F3D47]/[.055] md:text-8xl">{String(active+1).padStart(2,'0')}</div>
+      {models.map(([name],i)=>(
+       <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-contain transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-100 opacity-100':'pointer-events-none scale-[.96] opacity-0'}`} aria-hidden={active!==i}/>
+      ))}
+      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#F4F8FA]/90 px-3 py-1 text-xs font-black tracking-widest">{String(active+1).padStart(2,'0')} / 05</div>
+    </div>
+    <div className="col-span-2 self-center md:col-span-1 md:col-start-3">
+     <p className="text-xs font-black uppercase tracking-[.25em] text-[#F59E7B]">MODELO {String(active+1).padStart(2,'0')}</p>
+     <div aria-live="polite" aria-atomic="true">
+      <h3 className="mt-2 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.5vw,58px)] md:leading-[1.02]">{models[active][0]}</h3>
+      <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-6 md:text-lg">{models[active][1]}</p>
+     </div>
+     <div className="mt-5 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] opacity-60"><span>Desliza para explorar</span><span aria-hidden="true">↓</span></div>
+    </div>
+   </div>
+  </div>
+ </section>);
+}
+
 export default function CadiTextil(){
  const [menu,setMenu]=useState(false);
- const [open,setOpen]=useState(null);
  const [data,setData]=useState({nombre:'',cliente:'Emprendedor',modelo:'Taloneras',cantidad:'',unidad:'pares',personalizacion:'',variante:''});
  const update=e=>setData(p=>({...p,[e.target.name]:e.target.value}));
  const submit=e=>{e.preventDefault();const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre,'Tipo de cliente: '+data.cliente,'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'&&data.variante?['Variante: '+data.variante]:[]),'Cantidad estimada: '+data.cantidad+' '+data.unidad,'Personalización: '+(data.personalizacion||'Sin personalización')].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
@@ -106,7 +185,7 @@ export default function CadiTextil(){
  </motion.div>
  </div></section>
  <FabricationCarousel/>
- <section id="modelos" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-8 md:px-8 md:py-12"><div className="grid gap-5 md:grid-cols-[.75fr_1.25fr]"><div><h2 className="text-4xl font-black tracking-[-.05em] md:text-5xl">Modelos de medias</h2><p className="mt-2 text-sm">Encuentra la altura ideal para tu producto.</p></div><div className="overflow-hidden rounded-2xl border border-[#0F3D47]/20">{models.map(([name,description],i)=><div key={name} className="border-b border-[#0F3D47]/20 last:border-0"><button type="button" id={`model-button-${i}`} aria-expanded={open===i} aria-controls={`model-panel-${i}`} onClick={()=>setOpen(open===i?null:i)} className={`flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-bold ${open===i?'bg-[#F59E7B]/30':''}`}><span>{name}</span><span aria-hidden="true" className="text-xl">{open===i?'−':'+'}</span></button><div id={`model-panel-${i}`} role="region" aria-labelledby={`model-button-${i}`} hidden={open!==i} className="px-5 pb-4 pt-2 text-sm leading-relaxed">{description}</div></div>)}</div></div></section>
+ <ModelosScroll/>
  <section id="cotizacion" className="scroll-mt-24 bg-[#0F3D47] text-[#F4F8FA]"><div className="mx-auto grid max-w-6xl gap-7 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:px-8 md:py-14"><div><h2 className="text-4xl font-black tracking-[-.05em] md:text-5xl md:text-4xl">Cotiza tu pedido.</h2><p className="mt-3 max-w-xs">Completa los datos y coordinamos tu producción por WhatsApp.</p><div className="mt-6 grid gap-3 text-sm"><a href={`https://wa.me/${phone}`} className="font-bold text-[#F59E7B]">+51 930 967 608</a><a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a><span>Perú</span></div></div><form onSubmit={submit} className="grid gap-4 rounded-sm bg-[#F4F8FA] p-5 text-[#0F3D47] sm:grid-cols-2 md:p-7">
  <label className="grid gap-2 text-sm font-bold sm:col-span-2">Nombre o empresa<input className={field} name="nombre" autoComplete="name" value={data.nombre} onChange={update} required placeholder="Tu nombre"/></label>
  
