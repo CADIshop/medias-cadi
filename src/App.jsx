@@ -156,7 +156,7 @@ export default function CadiTextil(){
  </div>
  <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[86px] sm:pt-[96px] md:min-h-[808px] md:px-12 md:pt-[95px]">
  <p className="relative z-20 text-[10px] font-bold uppercase tracking-[.14em] text-[#0F3D47] sm:text-xs sm:tracking-[.24em]">CADI / Edición navideña 2026</p>
- <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] sm:top-[101px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
+ <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[105px] sm:top-[116px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
  <motion.div initial={{y:18}} animate={{y:0}} transition={{duration:.9}} className="relative z-10 mx-auto mt-8 h-[290px] w-full sm:h-[380px] md:absolute md:right-[80px] md:top-[12%] md:mt-0 md:h-[80%] md:w-[60%]">
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
@@ -177,13 +177,13 @@ export default function CadiTextil(){
  <ModelosScroll/>
  <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.14), transparent 40%), radial-gradient(ellipse at 94% 85%, rgba(15,61,71,.10), transparent 48%), linear-gradient(145deg,#F4F8FA,#EAF2F4)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(100px,20vw,330px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">COTIZA</div>
-  <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[.75fr_1.25fr] md:items-center md:gap-12 md:px-8 md:py-20">
+  <div className="relative mx-auto grid max-w-6xl gap-5 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:items-center md:gap-12 md:px-8 md:py-20">
    <div className="relative">
-    <p className="mb-4 text-xs font-black uppercase tracking-[.22em] text-[#0F3D47]/70">FABRICAMOS PARA TU MARCA</p>
-    <h2 className="text-5xl font-black leading-[.95] tracking-[-.065em] md:text-[clamp(46px,5vw,75px)]">Cotiza<br/><span className="text-[#0F3D47]/60">tu pedido.</span></h2>
-    <p className="mt-5 max-w-xs text-base leading-relaxed">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
-    <div className="mt-8 h-[3px] w-16 rounded-full bg-[#C9A66B]"/>
-    <div className="mt-7 grid gap-3 text-sm">
+    <p className="mb-2 text-xs font-black uppercase tracking-[.22em] text-[#0F3D47]/70 md:mb-4">FABRICAMOS PARA TU MARCA</p>
+    <h2 className="text-4xl font-black leading-[.98] tracking-[-.065em] sm:text-5xl md:text-[clamp(46px,5vw,75px)]">Cotiza<br/><span className="text-[#0F3D47]/60">tu pedido.</span></h2>
+    <p className="mt-3 max-w-sm text-base leading-snug md:mt-5 md:max-w-xs md:leading-relaxed">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
+    <div className="mt-5 h-[3px] w-16 rounded-full bg-[#C9A66B] md:mt-8"/>
+    <div className="mt-4 grid gap-2 text-sm md:mt-7 md:gap-3">
      <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
      <span>Perú</span>
