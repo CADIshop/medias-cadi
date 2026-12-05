@@ -232,8 +232,8 @@ export default function CadiTextil(){
  </motion.div>
  </div></section>
  <FabricationCarousel/>
- <GrosoresSection/>
  <ModelosScroll/>
+ <GrosoresSection/>
  <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.14), transparent 40%), radial-gradient(ellipse at 94% 85%, rgba(15,61,71,.10), transparent 48%), linear-gradient(145deg,#F4F8FA,#EAF2F4)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(100px,20vw,330px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">COTIZA</div>
   <div className="relative mx-auto grid max-w-6xl gap-5 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:items-center md:gap-12 md:px-8 md:py-20">
