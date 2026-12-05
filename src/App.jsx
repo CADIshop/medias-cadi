@@ -95,7 +95,7 @@ function ModelosScroll() {
   window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-82+available*p,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  };
  return (
- <section ref={section} id="modelos" aria-label="Modelos de medias" className="relative scroll-mt-[82px] bg-[#F4F8FA]" style={{height:'max(2300px, 410vh)'}}>
+ <section ref={section} id="modelos" aria-label="Modelos de medias" className="relative h-[calc(100svh+850px)] scroll-mt-[82px] bg-[#F4F8FA] md:h-[410vh] md:min-h-[2300px]">
   <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden">
    <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
     <div className="self-center">
