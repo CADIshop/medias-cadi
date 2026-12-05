@@ -145,10 +145,10 @@ export default function CadiTextil(){
  const submit=e=>{e.preventDefault();if(!data.nombre.trim()||!data.fabricacion||!data.unidad||!data.cantidad||(data.modelo==='Futsaleras / Largas'&&!data.variante))return;const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre.trim(),'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'?['Variante: '+data.variante]:[]),'Tipo de fabricación: '+data.fabricacion,'Cantidad estimada: '+data.cantidad+' '+data.unidad].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
  return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#C9A66B]">
  <header className={`sticky top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 text-[#F4F8FA] shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent text-[#0F3D47]'}`}>
- <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>Cadi Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label={menu?'Cerrar menú':'Abrir menú'} onClick={()=>setMenu(!menu)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/35 md:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">{menu?<path d="M6 6l12 12M18 6L6 18"/>:<path d="M4 6h16M4 12h16M4 18h16"/>}</svg></button></div>
+ <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>Cadi Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label={menu?'Cerrar menú':'Abrir menú'} onClick={()=>setMenu(!menu)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/35 md:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">{menu?<path d="M6 6l12 12M18 6L6 18"/>:<path d="M4 6h16M4 12h16M4 18h16"/>}</svg></button></div>
  {menu&&<nav className="grid gap-4 border-t border-[#F4F8FA]/15 bg-[#0F3D47]/95 px-5 py-4 text-[#F4F8FA] shadow-lg backdrop-blur-md md:hidden">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}
  </header>
- <main id="inicio" className="-mt-[80px] scroll-mt-24 md:-mt-[88px]">
+ <main id="inicio" className="-mt-[64px] scroll-mt-24 md:-mt-[88px]">
  <section className="relative isolate overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 77% 12%, rgba(255,255,255,.98), transparent 42%), radial-gradient(ellipse at 12% 80%, rgba(191,214,219,.46), transparent 48%), linear-gradient(150deg, #F4F8FA 10%, #E8F1F4 65%, #F4F8FA 100%)'}}>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{opacity:.58,backgroundImage:'radial-gradient(circle, rgba(15,61,71,.18) 1px, transparent 2px),radial-gradient(circle, rgba(255,255,255,.96) 2px, transparent 3px),radial-gradient(circle, rgba(15,61,71,.10) 1px, transparent 2px)',backgroundSize:'118px 130px, 173px 193px, 229px 211px',backgroundPosition:'19px 28px, 45px 75px, 118px 12px'}}/>
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -183,7 +183,7 @@ export default function CadiTextil(){
     <h2 className="text-4xl font-black leading-[.98] tracking-[-.065em] sm:text-5xl md:text-[clamp(46px,5vw,75px)]">Cotiza<br/><span className="text-[#0F3D47]/60">tu pedido.</span></h2>
     <p className="mt-3 max-w-sm text-base leading-snug md:mt-5 md:max-w-xs md:leading-relaxed">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
     <div className="mt-5 h-[3px] w-16 rounded-full bg-[#C9A66B] md:mt-8"/>
-    <div className="mt-4 grid gap-2 text-sm md:mt-7 md:gap-3">
+    <div className="mt-4 hidden gap-2 text-sm md:mt-7 md:grid md:gap-3">
      <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
      <span>Perú</span>
@@ -213,6 +213,11 @@ export default function CadiTextil(){
     <button type="submit" disabled={!data.unidad||!data.cantidad||!data.fabricacion} className={`${button} min-h-12 rounded-xl text-base disabled:cursor-not-allowed disabled:opacity-45 sm:col-span-2`}>Solicitar cotización por WhatsApp <span aria-hidden="true">↗</span></button>
     <p className="text-center text-xs text-[#0F3D47]/65 sm:col-span-2">La cantidad es aproximada; podrás confirmarla al solicitar tu cotización.</p>
    </form>
+       <div className="mt-1 grid gap-2 px-1 text-sm md:hidden">
+     <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
+     <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
+     <span>Perú</span>
+    </div>
   </div>
  </section>
  </main>
