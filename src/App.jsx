@@ -17,16 +17,7 @@ const field = 'w-full min-w-0 rounded-xl border border-[#0F3D47]/25 bg-[#F4F8FA]
 function FabricationCarousel() {
  const track = useRef(null);
  const paused = useRef(false);
- const touching = useRef(false);
- const resumeAt = useRef(0);
- const [stopped, setStopped] = useState(false);
  const cycle = el => el.children[types.length].offsetLeft - el.children[0].offsetLeft;
- const normalize = el => {
-   const width = cycle(el);
-   if (!width) return;
-   if (el.scrollLeft >= width * 2) el.scrollLeft -= width;
-   else if (el.scrollLeft < width) el.scrollLeft += width;
- };
  useEffect(() => {
    const el = track.current;
    if (!el) return;
@@ -36,7 +27,7 @@ function FabricationCarousel() {
    const tick = now => {
      const dt = last ? Math.min(now-last, 50) : 0;
      last = now;
-     if (!stopped && !reduced.matches && !paused.current && !touching.current && now >= resumeAt.current) {
+     if (!reduced.matches && !paused.current) {
        if (Math.abs(el.scrollLeft-position)>1) position=el.scrollLeft;
        position += dt * 0.035;
        const width=cycle(el);
@@ -47,24 +38,13 @@ function FabricationCarousel() {
    };
    frame=requestAnimationFrame(tick);
    return ()=>cancelAnimationFrame(frame);
- }, [stopped]);
- const move = direction => {
-   const el=track.current;
-   if (!el) return;
-   normalize(el);
-   resumeAt.current=performance.now()+1000;
-   el.scrollBy({left:direction*(el.children[1].offsetLeft-el.children[0].offsetLeft),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- };
+ }, []);
  return <section id="personalizacion" className="scroll-mt-24 overflow-hidden py-10 md:py-14">
    <div className="px-5 text-center">
      <p className="text-xs font-bold uppercase tracking-[.2em]">Tu diseño. Nuestra fabricación.</p>
      <h2 className="mt-2 text-4xl font-black uppercase tracking-[-.05em] md:text-5xl">Tipos de fabricación</h2>
-     <div className="mt-5 flex justify-center gap-2">
-       {[-1,1].map(direction => <button key={direction} type="button" aria-label={direction < 0 ? 'Anterior' : 'Siguiente'} onClick={()=>move(direction)} className="flex h-11 w-11 items-center justify-center rounded-md border border-[#0F3D47]/25 text-xl transition hover:bg-[#C9A66B] focus-visible:outline focus-visible:outline-2">{direction < 0 ? '‹' : '›'}</button>)}
-       <button type="button" onClick={()=>setStopped(v=>!v)} aria-label={stopped?'Reproducir carrusel':'Pausar carrusel'} className="h-11 rounded-md border border-[#0F3D47]/25 px-3 text-sm font-bold hover:bg-[#C9A66B]">{stopped?'▶':'Ⅱ'}</button>
-     </div>
    </div>
-   <div ref={track} onMouseEnter={()=>{paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} onTouchStart={()=>{touching.current=true;}} onTouchEnd={()=>{touching.current=false;resumeAt.current=performance.now()+1500;}} onTouchCancel={()=>{touching.current=false;}}  tabIndex={0} role="region" aria-label="Carrusel de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
+   <div ref={track} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} tabIndex={0} role="region" aria-label="Carrusel infinito de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
      {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-lg bg-[#0F3D47] sm:w-[44%] md:w-[29%] lg:w-[27%]">
        <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F3D47] via-[#0F3D47]/10 to-transparent"/>
