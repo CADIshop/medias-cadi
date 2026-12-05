@@ -140,9 +140,9 @@ export default function CadiTextil(){
    window.addEventListener('scroll',updateHeader,{passive:true});
    return ()=>window.removeEventListener('scroll',updateHeader);
  },[]);
- const [data,setData]=useState({nombre:'',modelo:'Taloneras',cantidad:'',unidad:'pares',personalizacion:'',variante:''});
+ const [data,setData]=useState({nombre:'',modelo:'Taloneras',fabricacion:'',cantidad:'',unidad:'',variante:''});
  const update=e=>setData(p=>({...p,[e.target.name]:e.target.value}));
- const submit=e=>{e.preventDefault();if(!data.cantidad||!data.nombre.trim())return;const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre.trim(),'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'&&data.variante?['Variante: '+data.variante]:[]),'Cantidad estimada: '+data.cantidad+' '+data.unidad,'Personalización: '+(data.personalizacion||'Sin personalización')].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
+ const submit=e=>{e.preventDefault();if(!data.nombre.trim()||!data.fabricacion||!data.unidad||!data.cantidad||(data.modelo==='Futsaleras / Largas'&&!data.variante))return;const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre.trim(),'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'?['Variante: '+data.variante]:[]),'Tipo de fabricación: '+data.fabricacion,'Cantidad estimada: '+data.cantidad+' '+data.unidad].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
  return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#C9A66B]">
  <header className={`sticky top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 text-[#F4F8FA] shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent text-[#0F3D47]'}`}>
  <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>Cadi Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label={menu?'Cerrar menú':'Abrir menú'} onClick={()=>setMenu(!menu)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/35 md:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">{menu?<path d="M6 6l12 12M18 6L6 18"/>:<path d="M4 6h16M4 12h16M4 18h16"/>}</svg></button></div>
@@ -198,18 +198,19 @@ export default function CadiTextil(){
     <label className="grid gap-2 text-sm font-bold sm:col-span-2">Nombre o empresa<input className={field} name="nombre" autoComplete="name" value={data.nombre} onChange={update} required placeholder="Tu nombre o empresa"/></label>
     <label className="grid gap-2 text-sm font-bold sm:col-span-2">Modelo de medias<select className={field} name="modelo" value={data.modelo} onChange={update}>{models.map(([x])=><option key={x}>{x}</option>)}</select></label>
     {data.modelo==='Futsaleras / Largas'&&<label className="grid gap-2 text-sm font-bold sm:col-span-2">Variante de futsaleras<select className={field} name="variante" value={data.variante} onChange={update} required><option value="" disabled>Seleccionar variante</option><option>Todo en Nylon/Lycra</option><option>Nylon/Lycra en la caña con planta de algodón</option></select></label>}
+    <label className="grid gap-2 text-sm font-bold sm:col-span-2">Tipo de fabricación<select className={field} name="fabricacion" value={data.fabricacion} onChange={update} required><option value="" disabled>Selecciona un tipo de fabricación</option>{["Medias de color entero","Tejido Jacquard","Diseño Bordado","Estampado DTF"].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
     <fieldset className="sm:col-span-2">
      <legend className="mb-2 text-sm font-bold">¿En qué unidad deseas cotizar?</legend>
      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#0F3D47]/[.06] p-1.5">
       {[['pares','Pares'],['docenas','Docenas']].map(([value,label])=><button key={value} type="button" onClick={()=>setData(p=>({...p,unidad:value,cantidad:''}))} aria-pressed={data.unidad===value} className={`rounded-xl px-4 py-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47] ${data.unidad===value?'bg-[#0F3D47] text-[#F4F8FA] shadow-sm':'text-[#0F3D47] hover:bg-white/70'}`}>{label}</button>)}
      </div>
     </fieldset>
-    <label className="grid gap-2 text-sm font-bold sm:col-span-2">Cantidad estimada ({data.unidad})<select className={field} name="cantidad" value={data.cantidad} onChange={update} required>
+    {data.unidad&&<label className="grid gap-2 text-sm font-bold sm:col-span-2">Cantidad estimada ({data.unidad})<select className={field} name="cantidad" value={data.cantidad} onChange={update} required>
      <option value="" disabled>Selecciona una cantidad aproximada</option>
      {(data.unidad==='pares'?['50 a 120','121 a 300','301 a 600','601 a 1,000','Más de 1,000']:['5 a 10','11 a 25','26 a 50','51 a 100','Más de 100']).map(x=><option key={x} value={x}>{x} {data.unidad}</option>)}
-    </select></label>
-    <label className="grid gap-2 text-sm font-bold sm:col-span-2">Personalización requerida (opcional)<select className={field} name="personalizacion" value={data.personalizacion} onChange={update}><option value="">Sin personalización / Por definir</option>{['Tejido Jacquard','Estampado DTF','Diseño Bordado'].map(x=><option key={x}>{x}</option>)}</select></label>
-    <button type="submit" className={`${button} min-h-12 rounded-xl text-base sm:col-span-2`}>Solicitar cotización por WhatsApp <span aria-hidden="true">↗</span></button>
+    </select></label>}
+
+    <button type="submit" disabled={!data.unidad||!data.cantidad||!data.fabricacion} className={`${button} min-h-12 rounded-xl text-base disabled:cursor-not-allowed disabled:opacity-45 sm:col-span-2`}>Solicitar cotización por WhatsApp <span aria-hidden="true">↗</span></button>
     <p className="text-center text-xs text-[#0F3D47]/65 sm:col-span-2">La cantidad es aproximada; podrás confirmarla al solicitar tu cotización.</p>
    </form>
   </div>
