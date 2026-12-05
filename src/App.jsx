@@ -63,8 +63,8 @@ const modelImages = [
 ];
 function GrosoresSection() {
  const options=[
-  {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false,image:'/grosor-liso.webp'},
-  {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true,image:'/grosor-felpa.webp'}
+  {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false,image:'/grosor-liso-detalle.webp'},
+  {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true,image:'/grosor-felpa-detalle.webp'}
  ];
  return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F4F8FA] px-5 py-14 text-[#0F3D47] md:px-8 md:py-20">
   <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 8% 8%, rgba(201,166,107,.14), transparent 40%),radial-gradient(ellipse at 94% 86%, rgba(15,61,71,.08), transparent 45%)'}}/>
@@ -79,10 +79,12 @@ function GrosoresSection() {
      <div className="relative h-[225px] overflow-hidden bg-[#E8F0F2] sm:h-[270px] md:h-[300px]">
       <div aria-hidden="true" className="pointer-events-none absolute -right-4 top-2 text-[clamp(100px,18vw,190px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.045]">{i===0?'01':'02'}</div>
       <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
-      <div className="absolute left-4 top-4 rounded-full border border-[#0F3D47]/10 bg-[#F4F8FA]/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] backdrop-blur-sm">{o.tag}</div>
+
      </div>
      <div className="p-5 sm:p-7">
-      <div className="flex items-start justify-between gap-3"><div><h3 className="text-3xl font-black tracking-[-.05em] md:text-4xl">{o.title} <span className="text-lg font-semibold tracking-normal text-[#0F3D47]/55">{o.cushioned?'(gruesa)':'(delgada)'}</span></h3><p className="mt-1 text-sm font-bold text-[#B48C4F]">{o.sub}</p></div><span aria-hidden="true" className="mt-1 text-2xl text-[#C9A66B]">✳</span></div>
+      <div className="flex items-start justify-between gap-3"><div><h3 className="text-3xl font-black tracking-[-.05em] md:text-4xl">{o.title} <span className="text-lg font-semibold tracking-normal text-[#0F3D47]/55">{o.cushioned?'(gruesa)':'(delgada)'}</span></h3><p className="mt-1 text-sm font-bold text-[#B48C4F]">{o.sub}</p></div><span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#EAF2F4] text-[#0F3D47]">
+       {o.cushioned?<svg viewBox="0 0 48 48" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round"><path d="M24 6 41 15 24 24 7 15 24 6Z"/><path d="m7 23 17 9 17-9M7 31l17 9 17-9"/></svg>:<svg viewBox="0 0 48 48" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 17h23c11 0 10-14 1-14-5 0-7 3-7 6M4 25h31c10 0 10 13 1 13-5 0-7-3-7-6M6 33h14c9 0 9 10 2 10"/></svg>}
+      </span></div>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-[#0F3D47]/85 md:text-base">{o.desc}</p>
      </div>
     </motion.article>)}
