@@ -10,7 +10,7 @@ const models = [
   ['Crew 3/4', 'Media que llega hasta la mitad de la pantorrilla.'],
   ['Futsaleras / Largas', 'Cubren totalmente la pierna llegando hasta debajo de la rodilla. Disponibles en 2 variantes: (1) Todo en Nylon/Lycra y (2) Nylon/Lycra en la caña con planta de algodón.'],
 ];
-const types = [['Medias de color entero','tobilleras-1.jpg'],['Medias en tejido Jacquard','medias-3-4-2.jpg'],['Medias con bordado','medias-3-4-3.jpg'],['Medias con estampado DTF','medias-3-4-4.jpg']];
+const types = [['Medias de color entero','color-entero.jpg'],['Medias en tejido Jacquard','tejido-jacquard.jpg'],['Medias con bordado','bordado.jpg'],['Medias con estampado DTF','estampado-dtf.jpg']];
 const links = [['#personalizacion','Personalización'],['#modelos','Modelos'],['#cotizacion','Cotización']];
 const button = 'inline-flex items-center justify-center gap-2 rounded-sm bg-[#F59E7B] px-6 py-3 font-bold text-[#0F3D47] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
 const field = 'w-full min-w-0 rounded-xl border border-[#0F3D47]/25 bg-[#F4F8FA] px-4 py-3 text-[#0F3D47] focus:outline focus:outline-2 focus:outline-[#0F3D47]';
@@ -68,7 +68,6 @@ function FabricationCarousel() {
      {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-lg bg-[#0F3D47] sm:w-[44%] md:w-[29%] lg:w-[27%]">
        <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F3D47] via-[#0F3D47]/10 to-transparent"/>
-       <span className="absolute left-4 top-4 rounded-sm bg-[#0F3D47]/80 px-2 py-1 text-xs font-bold text-[#F4F8FA]">0{(i%types.length)+1} / IMAGEN REFERENCIAL</span>
        <div className="absolute inset-x-0 bottom-0 p-5 text-[#F4F8FA]"><h3 className="text-xl font-black uppercase leading-tight md:text-2xl">{title}</h3></div>
      </article>)}
    </div>
@@ -94,8 +93,8 @@ export default function CadiTextil(){
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
  <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[220px] md:w-[40%]">
-   <p className="text-xs font-bold uppercase tracking-[.2em] text-[#F59E7B]">6 diseños disponibles · Solo diciembre</p>
- <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
+ <p className="text-xs font-bold uppercase tracking-[.2em] text-[#F59E7B]">6 diseños disponibles · Solo diciembre</p>
+   <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
  <div className="mt-5 grid grid-cols-2 gap-3">
  <div className="border border-[#F4F8FA]/30 p-3"><p className="text-sm">1 par</p><p className="text-3xl font-black">S/ 15.00</p></div>
  <div className="border border-[#F4F8FA]/30 p-3"><p className="text-sm">3 pares</p><p className="text-3xl font-black">S/ 25.00</p></div>
