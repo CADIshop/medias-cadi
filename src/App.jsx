@@ -61,39 +61,10 @@ const modelImages = [
  '/crew-acanalado-v2.webp',
  '/modelo-futsaleras.webp',
 ];
-function SockThicknessArtwork({cushioned=false}) {
- const id=cushioned?'felpa':'liso';
- return <svg viewBox="0 0 460 380" className="h-full w-full" role="img" aria-label={cushioned?'Ilustración de una media con planta afelpada y acolchada':'Ilustración de una media delgada de tejido liso'}>
-  <defs>
-   <linearGradient id={id+'-sock'} x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stopColor={cushioned?'#184E58':'#F7FAFB'}/><stop offset="100%" stopColor={cushioned?'#0F3D47':'#DAE7E9'}/>
-   </linearGradient>
-   <pattern id={id+'-rib'} width={cushioned?'8':'5'} height="12" patternUnits="userSpaceOnUse">
-    <path d="M1 0V12" stroke={cushioned?'#76A0A6':'#8FAFB5'} strokeOpacity={cushioned?'.36':'.45'} strokeWidth="1.5"/>
-   </pattern>
-   <clipPath id={id+'-clip'}><path d="M253 61L340 64L330 223Q325 246 304 264L235 319Q209 339 176 335L111 332Q84 330 78 305Q71 278 100 263L196 217Q217 205 220 180Z"/></clipPath>
-  </defs>
-  <circle cx="231" cy="186" r="153" fill={cushioned?'#C9A66B':'#0F3D47'} opacity=".065"/>
-  <path d="M253 61L340 64L330 223Q325 246 304 264L235 319Q209 339 176 335L111 332Q84 330 78 305Q71 278 100 263L196 217Q217 205 220 180Z" fill={'url(#'+id+'-sock)'} stroke={cushioned?'#0F3D47':'#A5C0C5'} strokeWidth="2.5"/>
-  <g clipPath={'url(#'+id+'-clip)'}><path d="M204 57H350V226L234 319L75 336L81 288L210 205Z" fill={'url(#'+id+'-rib)'} opacity=".9"/>
-   {cushioned?<path d="M77 299Q79 331 119 337L184 344Q213 345 241 325L314 268Q328 257 332 236L321 232Q319 248 302 259L231 314Q207 330 178 324L117 322Q93 320 88 294Z" fill="#C9A66B" opacity=".95"/>:<path d="M79 304Q95 321 125 322" stroke="#C9A66B" strokeWidth="4" fill="none" opacity=".9"/>}
-  </g>
-  <path d="M248 77L339 79" stroke={cushioned?'#C9A66B':'#0F3D47'} strokeWidth="4" strokeLinecap="round"/>
-  {cushioned?<g fill="none" stroke="#C9A66B" strokeWidth="3" strokeLinecap="round" opacity=".95">
-    <path d="M110 357q13 -12 26 0t26 0t26 0t26 0"/><path d="M134 373q13 -12 26 0t26 0t26 0"/>
-  </g>:<g fill="none" stroke="#0F3D47" strokeWidth="2" strokeLinecap="round" opacity=".6">
-    <path d="M49 184Q78 174 97 189"/><path d="M33 205Q67 193 97 209"/><path d="M42 226Q71 216 90 230"/>
-  </g>}
-  <circle cx="372" cy="111" r="30" stroke="#C9A66B" strokeWidth="1.8" strokeDasharray="4 6" fill="none" opacity=".85"/>
-  <g transform="translate(372 111)" stroke="#C9A66B" strokeWidth="2" strokeLinecap="round">
-   {cushioned?<><path d="M-18 -4Q-9 -13 0 -4T18 -4"/><path d="M-18 7Q-9 -2 0 7T18 7"/></>:<><path d="M-15 -10L16 10"/><path d="M-15 10L16 -10"/></>}
-  </g>
- </svg>;
-}
 function GrosoresSection() {
  const options=[
-  {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false},
-  {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true}
+  {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false,image:'/grosor-liso.webp'},
+  {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true,image:'/grosor-felpa.webp'}
  ];
  return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F4F8FA] px-5 py-14 text-[#0F3D47] md:px-8 md:py-20">
   <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 8% 8%, rgba(201,166,107,.14), transparent 40%),radial-gradient(ellipse at 94% 86%, rgba(15,61,71,.08), transparent 45%)'}}/>
@@ -107,7 +78,7 @@ function GrosoresSection() {
     {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.5rem] border border-[#0F3D47]/10 bg-white/70 shadow-[0_12px_35px_rgba(15,61,71,.04)]">
      <div className="relative h-[225px] overflow-hidden bg-[#E8F0F2] sm:h-[270px] md:h-[300px]">
       <div aria-hidden="true" className="pointer-events-none absolute -right-4 top-2 text-[clamp(100px,18vw,190px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.045]">{i===0?'01':'02'}</div>
-      <motion.div className="relative mx-auto h-full max-w-[450px]" initial={{y:12,rotate:-3}} whileInView={{y:0,rotate:0}} viewport={{once:true}} transition={{duration:.75}}><SockThicknessArtwork cushioned={o.cushioned}/></motion.div>
+      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
       <div className="absolute left-4 top-4 rounded-full border border-[#0F3D47]/10 bg-[#F4F8FA]/90 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] backdrop-blur-sm">{o.tag}</div>
      </div>
      <div className="p-5 sm:p-7">
