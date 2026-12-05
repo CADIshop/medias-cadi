@@ -222,7 +222,36 @@ export default function CadiTextil(){
   </div>
  </section>
  </main>
- <footer className="mx-auto max-w-6xl px-5 py-6 md:px-8"><div className="flex flex-wrap items-center justify-between gap-5"><a href="#inicio" className="flex items-center gap-2 font-black"><img src="/logo-cadi.png" alt="" className="h-9 w-9 object-contain"/>CADI Textil</a><nav aria-label="Enlaces rápidos" className="flex flex-wrap gap-4 text-sm">{links.map(([href,label])=><a key={href} href={href}>{label}</a>)}</nav><a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" className="font-bold underline">WhatsApp</a></div><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href={`https://wa.me/${phone}`}>+51 930 967 608</a><a href="mailto:ventas@caditextil.com">ventas@caditextil.com</a><span>Perú</span></div><div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#0F3D47]/20 pt-4 text-xs"><span>© {new Date().getFullYear()} CORPORACION TEXTIL CADI S.A.C.</span>{[['envios','Envíos'],['devoluciones','Devoluciones'],['privacidad','Privacidad'],['cookies','Cookies']].map(([slug,label])=><a key={slug} href={`/politica-de-${slug}.html`}>{label}</a>)}</div></footer>
+ <footer className="relative isolate overflow-hidden border-t border-[#0F3D47]/10 bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.17), transparent 43%),radial-gradient(ellipse at 90% 100%, rgba(15,61,71,.10), transparent 45%),linear-gradient(150deg,#F4F8FA 15%,#EAF2F4 100%)'}}>
+ <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(110px,21vw,340px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">CADI</div>
+ <div className="relative mx-auto max-w-6xl px-5 pb-6 pt-12 md:px-8 md:pb-7 md:pt-16">
+  <div className="grid gap-7 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-10">
+   <div>
+    <p className="text-[11px] font-black uppercase tracking-[.24em] text-[#0F3D47]/70">CADI TEXTIL / FABRICACIÓN PERUANA</p>
+    <h2 className="mt-4 max-w-2xl text-[clamp(36px,5vw,66px)] font-black leading-[.96] tracking-[-.065em]">Tu próxima idea, <span className="text-[#0F3D47]/55">la fabricamos.</span></h2>
+    <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-base">Medias de algodón peinado y deportivas para marcas, tiendas y emprendedores.</p>
+   </div>
+   <div className="flex flex-col gap-3 md:items-end">
+    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0F3D47]/70">¿Tienes un proyecto en mente?</p>
+    <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero cotizar la fabricación de medias con Cadi Textil.')}`} target="_blank" rel="noopener noreferrer" className={`${button} w-full rounded-xl px-6 py-4 text-center text-base shadow-[0_8px_24px_rgba(201,166,107,.22)] sm:w-auto`}>Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+  <div className="mt-9 h-[2px] w-full bg-gradient-to-r from-[#C9A66B] via-[#C9A66B]/55 to-transparent md:mt-11"/>
+  <div className="grid gap-7 py-7 md:grid-cols-[1fr_1fr_1fr] md:items-start md:gap-8">
+   <a href="#inicio" className="inline-flex w-fit items-center gap-3 text-lg font-black tracking-tight"><img src="/logo-cadi.png" alt="" className="h-11 w-11 object-contain"/>Cadi Textil</a>
+   <nav aria-label="Enlaces rápidos del pie de página" className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">{links.map(([href,label])=><a key={href} href={href} className="transition-colors hover:text-[#B48C4F] focus-visible:underline">{label}</a>)}</nav>
+   <div className="grid gap-2 text-sm md:justify-items-end">
+    <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="font-bold hover:underline">+51 930 967 608</a>
+    <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
+    <span>Perú</span>
+   </div>
+  </div>
+  <div className="flex flex-col gap-3 border-t border-[#0F3D47]/15 pt-5 text-xs text-[#0F3D47]/75 md:flex-row md:items-center md:justify-between md:gap-8">
+   <span>© {new Date().getFullYear()} CORPORACION TEXTIL CADI S.A.C.</span>
+   <nav aria-label="Políticas de Cadi Textil" className="flex flex-wrap gap-x-5 gap-y-2">{[['envios','Envíos'],['devoluciones','Devoluciones'],['privacidad','Privacidad'],['cookies','Cookies']].map(([slug,label])=><a key={slug} href={`/politica-de-${slug}.html`} className="hover:underline">{label}</a>)}</nav>
+  </div>
+ </div>
+</footer>
  </div>;
 }
 createRoot(document.getElementById('root')).render(<CadiTextil/>);
