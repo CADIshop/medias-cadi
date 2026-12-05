@@ -1,4 +1,68 @@
-</div>
+import React, { useState, useRef, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion } from 'framer-motion';
+
+const phone = '51930967608';
+const models = [
+  ['Taloneras', 'Altura de la media que cubre hasta el talón del pie.'],
+  ['Tobilleras', 'Puño de la media más alto que cubre hasta el tobillo del pie.'],
+  ['Quarter 2/4', 'Media de altura intermedia entre la tobillera y la 3/4.'],
+  ['Crew 3/4', 'Media que llega hasta la mitad de la pantorrilla.'],
+  ['Futsaleras / Largas', 'Cubren totalmente la pierna llegando hasta debajo de la rodilla. Disponibles en 2 variantes: (1) Todo en Nylon/Lycra y (2) Nylon/Lycra en la caña con planta de algodón.'],
+];
+const types = [['Medias de color entero','color-entero.gif'],['Medias en tejido Jacquard','tejido-jacquard.gif'],['Medias con bordado','bordado.gif'],['Medias con estampado DTF','estampado-dtf.gif']];
+const links = [['#personalizacion','Personalización'],['#modelos','Modelos'],['#cotizacion','Cotización']];
+const button = 'inline-flex items-center justify-center gap-2 rounded-sm bg-[#F59E7B] px-6 py-3 font-bold text-[#0F3D47] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
+const field = 'w-full min-w-0 rounded-xl border border-[#0F3D47]/25 bg-[#F4F8FA] px-4 py-3 text-[#0F3D47] focus:outline focus:outline-2 focus:outline-[#0F3D47]';
+function FabricationCarousel() {
+ const track = useRef(null);
+ const paused = useRef(false);
+ const touching = useRef(false);
+ const resumeAt = useRef(0);
+ const [stopped, setStopped] = useState(false);
+ const cycle = el => el.children[types.length].offsetLeft - el.children[0].offsetLeft;
+ const normalize = el => {
+   const width = cycle(el);
+   if (!width) return;
+   if (el.scrollLeft >= width * 2) el.scrollLeft -= width;
+   else if (el.scrollLeft < width) el.scrollLeft += width;
+ };
+ useEffect(() => {
+   const el = track.current;
+   if (!el) return;
+   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+   el.scrollLeft = cycle(el);
+   let frame, last = 0, position = el.scrollLeft;
+   const tick = now => {
+     const dt = last ? Math.min(now-last, 50) : 0;
+     last = now;
+     if (!stopped && !reduced.matches && !paused.current && !touching.current && now >= resumeAt.current) {
+       if (Math.abs(el.scrollLeft-position)>1) position=el.scrollLeft;
+       position += dt * 0.035;
+       const width=cycle(el);
+       if (width) { while(position>=width*2) position-=width; while(position<width) position+=width; }
+       el.scrollLeft=position;
+     } else position=el.scrollLeft;
+     frame=requestAnimationFrame(tick);
+   };
+   frame=requestAnimationFrame(tick);
+   return ()=>cancelAnimationFrame(frame);
+ }, [stopped]);
+ const move = direction => {
+   const el=track.current;
+   if (!el) return;
+   normalize(el);
+   resumeAt.current=performance.now()+1000;
+   el.scrollBy({left:direction*(el.children[1].offsetLeft-el.children[0].offsetLeft),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ };
+ return <section id="personalizacion" className="scroll-mt-24 overflow-hidden py-10 md:py-14">
+   <div className="px-5 text-center">
+     <p className="text-xs font-bold uppercase tracking-[.2em]">Tu diseño. Nuestra fabricación.</p>
+     <h2 className="mt-2 text-4xl font-black uppercase tracking-[-.05em] md:text-5xl">Tipos de fabricación</h2>
+     <div className="mt-5 flex justify-center gap-2">
+       {[-1,1].map(direction => <button key={direction} type="button" aria-label={direction < 0 ? 'Anterior' : 'Siguiente'} onClick={()=>move(direction)} className="flex h-11 w-11 items-center justify-center rounded-md border border-[#0F3D47]/25 text-xl transition hover:bg-[#F59E7B] focus-visible:outline focus-visible:outline-2">{direction < 0 ? '‹' : '›'}</button>)}
+       <button type="button" onClick={()=>setStopped(v=>!v)} aria-label={stopped?'Reproducir carrusel':'Pausar carrusel'} className="h-11 rounded-md border border-[#0F3D47]/25 px-3 text-sm font-bold hover:bg-[#F59E7B]">{stopped?'▶':'Ⅱ'}</button>
+     </div>
    </div>
    <div ref={track} onMouseEnter={()=>{paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} onTouchStart={()=>{touching.current=true;}} onTouchEnd={()=>{touching.current=false;resumeAt.current=performance.now()+1500;}} onTouchCancel={()=>{touching.current=false;}}  tabIndex={0} role="region" aria-label="Carrusel de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
      {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-lg bg-[#0F3D47] sm:w-[44%] md:w-[29%] lg:w-[27%]">
