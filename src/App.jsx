@@ -12,7 +12,7 @@ const models = [
 ];
 const types = [['Medias de color entero','color-entero.webp'],['Medias en tejido Jacquard','tejido-jacquard.webp'],['Medias con bordado','bordado.webp'],['Medias con estampado DTF','estampado-dtf.webp']];
 const links = [['#personalizacion','Personalización'],['#modelos','Modelos'],['#cotizacion','Cotización']];
-const button = 'inline-flex items-center justify-center gap-2 rounded-sm bg-[#F59E7B] px-6 py-3 font-bold text-[#0F3D47] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
+const button = 'inline-flex items-center justify-center gap-2 rounded-sm bg-[#C9A66B] px-6 py-3 font-bold text-[#0F3D47] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
 const field = 'w-full min-w-0 rounded-xl border border-[#0F3D47]/25 bg-[#F4F8FA] px-4 py-3 text-[#0F3D47] focus:outline focus:outline-2 focus:outline-[#0F3D47]';
 function FabricationCarousel() {
  const track = useRef(null);
@@ -60,8 +60,8 @@ function FabricationCarousel() {
      <p className="text-xs font-bold uppercase tracking-[.2em]">Tu diseño. Nuestra fabricación.</p>
      <h2 className="mt-2 text-4xl font-black uppercase tracking-[-.05em] md:text-5xl">Tipos de fabricación</h2>
      <div className="mt-5 flex justify-center gap-2">
-       {[-1,1].map(direction => <button key={direction} type="button" aria-label={direction < 0 ? 'Anterior' : 'Siguiente'} onClick={()=>move(direction)} className="flex h-11 w-11 items-center justify-center rounded-md border border-[#0F3D47]/25 text-xl transition hover:bg-[#F59E7B] focus-visible:outline focus-visible:outline-2">{direction < 0 ? '‹' : '›'}</button>)}
-       <button type="button" onClick={()=>setStopped(v=>!v)} aria-label={stopped?'Reproducir carrusel':'Pausar carrusel'} className="h-11 rounded-md border border-[#0F3D47]/25 px-3 text-sm font-bold hover:bg-[#F59E7B]">{stopped?'▶':'Ⅱ'}</button>
+       {[-1,1].map(direction => <button key={direction} type="button" aria-label={direction < 0 ? 'Anterior' : 'Siguiente'} onClick={()=>move(direction)} className="flex h-11 w-11 items-center justify-center rounded-md border border-[#0F3D47]/25 text-xl transition hover:bg-[#C9A66B] focus-visible:outline focus-visible:outline-2">{direction < 0 ? '‹' : '›'}</button>)}
+       <button type="button" onClick={()=>setStopped(v=>!v)} aria-label={stopped?'Reproducir carrusel':'Pausar carrusel'} className="h-11 rounded-md border border-[#0F3D47]/25 px-3 text-sm font-bold hover:bg-[#C9A66B]">{stopped?'▶':'Ⅱ'}</button>
      </div>
    </div>
    <div ref={track} onMouseEnter={()=>{paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} onTouchStart={()=>{touching.current=true;}} onTouchEnd={()=>{touching.current=false;resumeAt.current=performance.now()+1500;}} onTouchCancel={()=>{touching.current=false;}}  tabIndex={0} role="region" aria-label="Carrusel de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
@@ -124,11 +124,11 @@ function ModelosScroll() {
      <p className="mt-3 hidden max-w-[200px] text-sm leading-relaxed md:block">Descubre la altura ideal para tu producto.</p>
      <div className="relative mt-6 pl-4 md:mt-9 md:pl-6">
       <div aria-hidden="true" className="absolute bottom-[16px] left-[5px] top-[16px] w-[2px] bg-[#0F3D47]/20 md:left-[9px]"/>
-      <div aria-hidden="true" className="absolute left-[5px] top-[16px] w-[2px] bg-[#F59E7B] transition-[height] duration-200 md:left-[9px]" style={{height:`calc((100% - 32px) * ${progress})`}}/>
+      <div aria-hidden="true" className="absolute left-[5px] top-[16px] w-[2px] bg-[#C9A66B] transition-[height] duration-200 md:left-[9px]" style={{height:`calc((100% - 32px) * ${progress})`}}/>
       {models.map(([name],i)=>(
        <button key={name} type="button" onClick={()=>navigate(i)} aria-current={active===i?'step':undefined} className="relative flex min-h-12 w-full items-center py-2 text-left md:min-h-[68px]">
-        <span aria-hidden="true" className={`absolute -left-[14px] h-[13px] w-[13px] rounded-full border-2 md:-left-[20px] md:h-[20px] md:w-[20px] ${active===i?'border-[#F59E7B] bg-[#F59E7B] shadow-[0_0_0_4px_#F59E7B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
-        <span className={`rounded-full px-2 py-1 text-[11px] font-bold leading-tight transition-all md:px-3 md:py-2 md:text-sm ${active===i?'bg-[#F59E7B] text-[#0F3D47]':'text-[#0F3D47]/75 hover:text-[#0F3D47]'}`}>{name}</span>
+        <span aria-hidden="true" className={`absolute -left-[14px] h-[13px] w-[13px] rounded-full border-2 md:-left-[20px] md:h-[20px] md:w-[20px] ${active===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
+        <span className={`rounded-full px-2 py-1 text-[11px] font-bold leading-tight transition-all md:px-3 md:py-2 md:text-sm ${active===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75 hover:text-[#0F3D47]'}`}>{name}</span>
        </button>
       ))}
      </div>
@@ -139,12 +139,12 @@ function ModelosScroll() {
       ))}
     </div>
     <div className="col-span-2 self-center md:col-span-1 md:col-start-3">
-     <p className="text-xs font-black uppercase tracking-[.25em] text-[#F59E7B]">MODELO {String(active+1).padStart(2,'0')}</p>
+     <p className="text-xs font-black uppercase tracking-[.25em] text-[#C9A66B]">MODELO {String(active+1).padStart(2,'0')}</p>
      <div aria-live="polite" aria-atomic="true">
       <h3 className="mt-2 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.5vw,58px)] md:leading-[1.02]">{models[active][0]}</h3>
       <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-6 md:text-lg">{models[active][1]}</p>
      </div>
-     <button type="button" onClick={()=>active<models.length-1?navigate(active+1):document.getElementById('cotizacion')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] text-[#0F3D47] transition-colors hover:text-[#F59E7B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><span>SIGUIENTE</span><span aria-hidden="true">↓</span></button>
+     <button type="button" onClick={()=>active<models.length-1?navigate(active+1):document.getElementById('cotizacion')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] text-[#0F3D47] transition-colors hover:text-[#C9A66B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><span>SIGUIENTE</span><span aria-hidden="true">↓</span></button>
     </div>
    </div>
   </div>
@@ -163,13 +163,17 @@ export default function CadiTextil(){
  const [data,setData]=useState({nombre:'',cliente:'Emprendedor',modelo:'Taloneras',cantidad:'',unidad:'pares',personalizacion:'',variante:''});
  const update=e=>setData(p=>({...p,[e.target.name]:e.target.value}));
  const submit=e=>{e.preventDefault();const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre,'Tipo de cliente: '+data.cliente,'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'&&data.variante?['Variante: '+data.variante]:[]),'Cantidad estimada: '+data.cantidad+' '+data.unidad,'Personalización: '+(data.personalizacion||'Sin personalización')].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
- return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#F59E7B]">
+ return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#C9A66B]">
  <header className={`sticky top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 text-[#F4F8FA] shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent text-[#0F3D47]'}`}>
  <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>CADI Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label="Menú" onClick={()=>setMenu(!menu)} className="rounded-lg border border-current/35 px-3 py-2 md:hidden">{menu?'Cerrar':'Menú'}</button></div>
  {menu&&<nav className="grid gap-4 border-t border-[#F4F8FA]/15 bg-[#0F3D47]/95 px-5 py-4 backdrop-blur-md md:hidden">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}
  </header>
  <main id="inicio" className="-mt-[80px] scroll-mt-24 md:-mt-[88px]">
- <section className="relative isolate overflow-hidden bg-[#F4F8FA] text-[#0F3D47]">
+ <section className="relative isolate overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 77% 12%, rgba(255,255,255,.98), transparent 42%), radial-gradient(ellipse at 12% 80%, rgba(191,214,219,.46), transparent 48%), linear-gradient(150deg, #F4F8FA 10%, #E8F1F4 65%, #F4F8FA 100%)'}}>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{opacity:.58,backgroundImage:'radial-gradient(circle, rgba(15,61,71,.18) 1px, transparent 2px),radial-gradient(circle, rgba(255,255,255,.96) 2px, transparent 3px),radial-gradient(circle, rgba(15,61,71,.10) 1px, transparent 2px)',backgroundSize:'118px 130px, 173px 193px, 229px 211px',backgroundPosition:'19px 28px, 45px 75px, 118px 12px'}}/>
+ <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+  {[[8,24,22],[86,16,28],[91,72,20],[7,83,26],[63,90,16]].map(([x,y,size],i)=><svg key={i} className="absolute text-[#0F3D47]" style={{left:x+'%',top:y+'%',width:size,height:size,opacity:.10}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 5l3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3"/></svg>)}
+ </div>
  <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[116px] md:min-h-[808px] md:px-12 md:pt-[130px]">
  <p className="relative z-20 text-xs font-bold uppercase tracking-[.24em] text-[#0F3D47]">CADI / Edición navideña 2026</p>
  <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
@@ -180,9 +184,9 @@ export default function CadiTextil(){
  <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p>
    <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
  <div className="mt-5 grid grid-cols-2 gap-3">
- <div className="border border-[#0F3D47]/30 p-3"><p className="text-sm">1 par</p><p className="text-3xl font-black">S/ 15.00</p></div>
- <div className="border border-[#0F3D47]/30 p-3"><p className="text-sm">3 pares</p><p className="text-3xl font-black">S/ 25.00</p></div>
- <div className="col-span-2 bg-[#F59E7B] p-4 text-[#0F3D47]"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-5xl font-black tracking-tight">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
+ <div className="border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] p-3 backdrop-blur-sm"><p className="text-sm">1 par</p><p className="text-3xl font-black">S/ 15.00</p></div>
+ <div className="border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] p-3 backdrop-blur-sm"><p className="text-sm">3 pares</p><p className="text-3xl font-black">S/ 25.00</p></div>
+ <div className="col-span-2 border border-[#C9A66B]/60 bg-[#C9A66B]/[.38] p-4 text-[#0F3D47] backdrop-blur-md"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-5xl font-black tracking-tight">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
  </div>
  <p className="mt-4 text-sm font-semibold">Lima: desde 1 par · Provincias: desde 1 docena.</p>
  <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero conocer los 6 diseños de medias navideñas y realizar un pedido.')}`} target="_blank" rel="noopener noreferrer" className={`${button} mt-4 w-full sm:w-auto`}>Pedir por WhatsApp ↗</a>
@@ -191,7 +195,7 @@ export default function CadiTextil(){
  </div></section>
  <FabricationCarousel/>
  <ModelosScroll/>
- <section id="cotizacion" className="scroll-mt-24 bg-[#0F3D47] text-[#F4F8FA]"><div className="mx-auto grid max-w-6xl gap-7 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:px-8 md:py-14"><div><h2 className="text-4xl font-black tracking-[-.05em] md:text-5xl md:text-4xl">Cotiza tu pedido.</h2><p className="mt-3 max-w-xs">Completa los datos y coordinamos tu producción por WhatsApp.</p><div className="mt-6 grid gap-3 text-sm"><a href={`https://wa.me/${phone}`} className="font-bold text-[#F59E7B]">+51 930 967 608</a><a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a><span>Perú</span></div></div><form onSubmit={submit} className="grid gap-4 rounded-sm bg-[#F4F8FA] p-5 text-[#0F3D47] sm:grid-cols-2 md:p-7">
+ <section id="cotizacion" className="scroll-mt-24 bg-[#0F3D47] text-[#F4F8FA]"><div className="mx-auto grid max-w-6xl gap-7 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:px-8 md:py-14"><div><h2 className="text-4xl font-black tracking-[-.05em] md:text-5xl md:text-4xl">Cotiza tu pedido.</h2><p className="mt-3 max-w-xs">Completa los datos y coordinamos tu producción por WhatsApp.</p><div className="mt-6 grid gap-3 text-sm"><a href={`https://wa.me/${phone}`} className="font-bold text-[#C9A66B]">+51 930 967 608</a><a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a><span>Perú</span></div></div><form onSubmit={submit} className="grid gap-4 rounded-sm bg-[#F4F8FA] p-5 text-[#0F3D47] sm:grid-cols-2 md:p-7">
  <label className="grid gap-2 text-sm font-bold sm:col-span-2">Nombre o empresa<input className={field} name="nombre" autoComplete="name" value={data.nombre} onChange={update} required placeholder="Tu nombre"/></label>
  
  <label className="grid gap-2 text-sm font-bold">Tipo de cliente<select className={field} name="cliente" value={data.cliente} onChange={update}>{['Emprendedor','Tienda','Distribuidor','Empresa','Club deportivo'].map(x=><option key={x}>{x}</option>)}</select></label>
