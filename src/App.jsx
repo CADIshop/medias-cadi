@@ -56,9 +56,9 @@ function FabricationCarousel() {
 
 const modelImages = [
  '/modelo-taloneras.webp',
- '/modelo-tobilleras.webp',
- '/modelo-quarter-2-4.webp',
- '/modelo-crew-3-4.webp',
+ '/tobilleras-acanalado-v2.webp',
+ '/quarter-acanalado-v2.webp',
+ '/crew-acanalado-v2.webp',
  '/modelo-futsaleras.webp',
 ];
 function ModelosScroll() {
