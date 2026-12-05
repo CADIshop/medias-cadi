@@ -174,16 +174,16 @@ export default function CadiTextil(){
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
   {[[8,24,22],[86,16,28],[91,72,20],[7,83,26],[63,90,16]].map(([x,y,size],i)=><svg key={i} className="absolute text-[#0F3D47]" style={{left:x+'%',top:y+'%',width:size,height:size,opacity:.10}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 5l3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3"/></svg>)}
  </div>
- <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[62px] sm:pt-[74px] md:min-h-[808px] md:px-12 md:pt-[95px]">
+ <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[86px] sm:pt-[96px] md:min-h-[808px] md:px-12 md:pt-[95px]">
  <p className="relative z-20 text-[10px] font-bold uppercase tracking-[.14em] text-[#0F3D47] sm:text-xs sm:tracking-[.24em]">CADI / Edición navideña 2026</p>
- <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[94px] sm:top-[105px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
+ <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] sm:top-[101px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
  <motion.div initial={{y:18}} animate={{y:0}} transition={{duration:.9}} className="relative z-10 mx-auto mt-8 h-[290px] w-full sm:h-[380px] md:absolute md:right-[80px] md:top-[12%] md:mt-0 md:h-[80%] md:w-[60%]">
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
  <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[245px] md:w-[40%]">
  <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p>
    <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
- <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3">
+ <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 md:max-w-[390px]">
  <div className="rounded-xl border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] px-4 py-2 backdrop-blur-sm sm:px-5 sm:py-2.5"><p className="text-sm">1 par</p><p className="text-2xl font-black sm:text-3xl">S/ 15.00</p></div>
  <div className="rounded-xl border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] px-4 py-2 backdrop-blur-sm sm:px-5 sm:py-2.5"><p className="text-sm">3 pares</p><p className="text-2xl font-black sm:text-3xl">S/ 25.00</p></div>
  <div className="col-span-2 rounded-xl border border-[#C9A66B]/60 bg-[#C9A66B]/[.38] px-4 py-2.5 text-[#0F3D47] backdrop-blur-md sm:px-5 sm:py-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-4xl font-black tracking-tight sm:text-5xl">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
