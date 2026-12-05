@@ -93,15 +93,22 @@ function GrosoresSection() {
 }
 function ModelosMobile() {
  const [selected,setSelected]=useState(0);
- return <section aria-label="Modelos de medias" className="bg-[#F4F8FA] px-5 py-10 text-[#0F3D47] md:hidden">
+ return <section aria-label="Modelos de medias" className="bg-[#F4F8FA] px-4 py-10 text-[#0F3D47] md:hidden">
   <p className="text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70">Nuestros modelos</p>
   <h2 className="mt-2 text-4xl font-black leading-none tracking-[-.06em]">Modelos de medias</h2>
-  <p className="mt-3 text-sm leading-relaxed">Selecciona un modelo para conocer sus características.</p>
-  <div aria-label="Selecciona el modelo" className="mt-6 flex flex-wrap gap-2">
-   {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className={`rounded-full border px-3 py-2 text-xs font-bold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47] ${selected===i?'border-[#C9A66B] bg-[#C9A66B] text-[#0F3D47]':'border-[#0F3D47]/20 bg-white/70 text-[#0F3D47]'}`}>{name}</button>)}
-  </div>
-  <div className="relative mt-5 aspect-[4/5] max-h-[430px] overflow-hidden rounded-2xl bg-[#E7EEF0]">
-   {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
+  <p className="mt-3 text-sm leading-relaxed">Toca un modelo para conocer sus características.</p>
+  <div className="mt-6 grid grid-cols-[minmax(118px,.8fr)_minmax(0,1.2fr)] items-center gap-3">
+   <nav aria-label="Selecciona el modelo" className="relative pl-5">
+    <div aria-hidden="true" className="absolute bottom-5 left-[6px] top-5 w-[2px] bg-[#0F3D47]/20"/>
+    <div aria-hidden="true" className="absolute left-[6px] top-5 w-[2px] bg-[#C9A66B] transition-[height] duration-300" style={{height:`calc((100% - 40px) * ${selected/(models.length-1)})`}}/>
+    {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className="relative flex min-h-[58px] w-full items-center py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47]">
+     <span aria-hidden="true" className={`absolute -left-[20px] h-[14px] w-[14px] rounded-full border-2 transition-colors ${selected===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
+     <span className={`rounded-full px-2.5 py-2 text-[11px] font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75'}`}>{name}</span>
+    </button>)}
+   </nav>
+   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.25rem] bg-[#E7EEF0]">
+    {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
+   </div>
   </div>
   <div className="mt-5" aria-live="polite" aria-atomic="true">
    <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
