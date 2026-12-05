@@ -164,24 +164,24 @@ export default function CadiTextil(){
  const update=e=>setData(p=>({...p,[e.target.name]:e.target.value}));
  const submit=e=>{e.preventDefault();const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre,'Tipo de cliente: '+data.cliente,'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'&&data.variante?['Variante: '+data.variante]:[]),'Cantidad estimada: '+data.cantidad+' '+data.unidad,'Personalización: '+(data.personalizacion||'Sin personalización')].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
  return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#F59E7B]">
- <header className={`sticky top-0 z-40 text-[#F4F8FA] transition-[background-color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent'}`}>
- <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>CADI Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label="Menú" onClick={()=>setMenu(!menu)} className="rounded-lg border border-[#F4F8FA]/35 px-3 py-2 md:hidden">{menu?'Cerrar':'Menú'}</button></div>
+ <header className={`sticky top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 text-[#F4F8FA] shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent text-[#0F3D47]'}`}>
+ <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>CADI Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label="Menú" onClick={()=>setMenu(!menu)} className="rounded-lg border border-current/35 px-3 py-2 md:hidden">{menu?'Cerrar':'Menú'}</button></div>
  {menu&&<nav className="grid gap-4 border-t border-[#F4F8FA]/15 bg-[#0F3D47]/95 px-5 py-4 backdrop-blur-md md:hidden">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}
  </header>
- <main id="inicio" className="-mt-[64px] scroll-mt-24">
- <section className="relative isolate overflow-hidden bg-[#0F3D47] text-[#F4F8FA]">
- <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[92px] md:min-h-[784px] md:px-12 md:pt-[104px]">
- <p className="relative z-20 text-xs font-bold uppercase tracking-[.24em] text-[#F59E7B]">CADI / Edición navideña 2026</p>
- <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-14 text-center font-black leading-none tracking-[-.075em] text-[#F4F8FA]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
+ <main id="inicio" className="-mt-[80px] scroll-mt-24 md:-mt-[88px]">
+ <section className="relative isolate overflow-hidden bg-[#F4F8FA] text-[#0F3D47]">
+ <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[116px] md:min-h-[808px] md:px-12 md:pt-[130px]">
+ <p className="relative z-20 text-xs font-bold uppercase tracking-[.24em] text-[#0F3D47]">CADI / Edición navideña 2026</p>
+ <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
  <motion.div initial={{y:18}} animate={{y:0}} transition={{duration:.9}} className="relative z-10 mx-auto mt-8 h-[290px] w-full sm:h-[380px] md:absolute md:right-[80px] md:top-[12%] md:mt-0 md:h-[80%] md:w-[60%]">
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
  <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[220px] md:w-[40%]">
- <p className="text-xs font-bold uppercase tracking-[.2em] text-[#F59E7B]">6 diseños disponibles · Solo diciembre</p>
+ <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p>
    <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
  <div className="mt-5 grid grid-cols-2 gap-3">
- <div className="border border-[#F4F8FA]/30 p-3"><p className="text-sm">1 par</p><p className="text-3xl font-black">S/ 15.00</p></div>
- <div className="border border-[#F4F8FA]/30 p-3"><p className="text-sm">3 pares</p><p className="text-3xl font-black">S/ 25.00</p></div>
+ <div className="border border-[#0F3D47]/30 p-3"><p className="text-sm">1 par</p><p className="text-3xl font-black">S/ 15.00</p></div>
+ <div className="border border-[#0F3D47]/30 p-3"><p className="text-sm">3 pares</p><p className="text-3xl font-black">S/ 25.00</p></div>
  <div className="col-span-2 bg-[#F59E7B] p-4 text-[#0F3D47]"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-5xl font-black tracking-tight">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
  </div>
  <p className="mt-4 text-sm font-semibold">Lima: desde 1 par · Provincias: desde 1 docena.</p>
