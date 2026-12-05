@@ -174,13 +174,13 @@ export default function CadiTextil(){
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
   {[[8,24,22],[86,16,28],[91,72,20],[7,83,26],[63,90,16]].map(([x,y,size],i)=><svg key={i} className="absolute text-[#0F3D47]" style={{left:x+'%',top:y+'%',width:size,height:size,opacity:.10}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 5l3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3"/></svg>)}
  </div>
- <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[116px] md:min-h-[808px] md:px-12 md:pt-[130px]">
+ <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[116px] md:min-h-[808px] md:px-12 md:pt-[95px]">
  <p className="relative z-20 text-xs font-bold uppercase tracking-[.24em] text-[#0F3D47]">CADI / Edición navideña 2026</p>
- <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
+ <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[90px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
  <motion.div initial={{y:18}} animate={{y:0}} transition={{duration:.9}} className="relative z-10 mx-auto mt-8 h-[290px] w-full sm:h-[380px] md:absolute md:right-[80px] md:top-[12%] md:mt-0 md:h-[80%] md:w-[60%]">
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
- <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[220px] md:w-[40%]">
+ <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[245px] md:w-[40%]">
  <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p>
    <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
  <div className="mt-5 grid grid-cols-2 gap-3">
