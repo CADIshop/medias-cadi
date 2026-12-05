@@ -119,7 +119,7 @@ function ModelosScroll() {
   <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden">
    <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
     <div className="self-center">
-     <p className="mb-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs">02 / Nuestros modelos</p>
+     <p className="mb-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs">Nuestros modelos</p>
      <h2 className="text-[clamp(24px,3.3vw,53px)] font-black leading-[.99] tracking-[-.06em]">Modelos<br/>de medias</h2>
      <p className="mt-3 hidden max-w-[200px] text-sm leading-relaxed md:block">Descubre la altura ideal para tu producto.</p>
      <div className="relative mt-6 pl-4 md:mt-9 md:pl-6">
@@ -133,12 +133,10 @@ function ModelosScroll() {
       ))}
      </div>
     </div>
-    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#fff] md:col-start-2 md:h-[min(75svh,700px)]">
-      <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 p-4 text-6xl font-black tracking-[-.07em] text-[#0F3D47]/[.055] md:text-8xl">{String(active+1).padStart(2,'0')}</div>
+    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#F4F8FA] md:col-start-2 md:h-[min(75svh,700px)]">
       {models.map(([name],i)=>(
-       <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-contain transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-100 opacity-100':'pointer-events-none scale-[.96] opacity-0'}`} aria-hidden={active!==i}/>
+       <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-[1.16] opacity-100':'pointer-events-none scale-[1.12] opacity-0'}`} aria-hidden={active!==i}/>
       ))}
-      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#F4F8FA]/90 px-3 py-1 text-xs font-black tracking-widest">{String(active+1).padStart(2,'0')} / 05</div>
     </div>
     <div className="col-span-2 self-center md:col-span-1 md:col-start-3">
      <p className="text-xs font-black uppercase tracking-[.25em] text-[#F59E7B]">MODELO {String(active+1).padStart(2,'0')}</p>
@@ -146,7 +144,7 @@ function ModelosScroll() {
       <h3 className="mt-2 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.5vw,58px)] md:leading-[1.02]">{models[active][0]}</h3>
       <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-6 md:text-lg">{models[active][1]}</p>
      </div>
-     <div className="mt-5 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] opacity-60"><span>Desliza para explorar</span><span aria-hidden="true">↓</span></div>
+     <button type="button" onClick={()=>active<models.length-1?navigate(active+1):document.getElementById('cotizacion')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] text-[#0F3D47] transition-colors hover:text-[#F59E7B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><span>SIGUIENTE</span><span aria-hidden="true">↓</span></button>
     </div>
    </div>
   </div>
