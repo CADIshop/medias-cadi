@@ -12,7 +12,7 @@ const models = [
 ];
 const types = [['Medias de color entero','color-entero.webp'],['Medias en tejido Jacquard','tejido-jacquard.webp'],['Medias con bordado','bordado.webp'],['Medias con estampado DTF','estampado-dtf.webp']];
 const links = [['#personalizacion','Personalización'],['#modelos','Modelos'],['#cotizacion','Cotización']];
-const button = 'inline-flex items-center justify-center gap-2 rounded-sm bg-[#C9A66B] px-6 py-3 font-bold text-[#0F3D47] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
+const button = 'group inline-flex items-center justify-center gap-2 rounded-xl border border-[#B99456]/40 bg-[#C9A66B] px-6 py-3 font-bold text-[#0F3D47] shadow-[0_6px_16px_rgba(15,61,71,.10)] transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#D5B57F] hover:shadow-[0_12px_26px_rgba(15,61,71,.15)] active:translate-y-0 motion-reduce:transform-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
 const field = 'w-full min-w-0 rounded-xl border border-[#0F3D47]/25 bg-[#F4F8FA] px-4 py-3 text-[#0F3D47] focus:outline focus:outline-2 focus:outline-[#0F3D47]';
 function FabricationCarousel() {
  const track = useRef(null);
@@ -39,13 +39,13 @@ function FabricationCarousel() {
    frame=requestAnimationFrame(tick);
    return ()=>cancelAnimationFrame(frame);
  }, []);
- return <section id="personalizacion" className="scroll-mt-24 overflow-hidden py-10 md:py-14">
+ return <section id="personalizacion" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#F4F8FA] via-[#EAF2F3] to-[#F4F8FA] py-12 md:py-20">
    <div className="px-5 text-center">
      <p className="text-xs font-bold uppercase tracking-[.2em]">Tu diseño. Nuestra fabricación.</p>
      <h2 className="mt-2 text-4xl font-black uppercase tracking-[-.05em] md:text-5xl">Tipos de fabricación</h2>
    </div>
    <div ref={track} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} tabIndex={0} role="region" aria-label="Carrusel infinito de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
-     {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-lg bg-[#0F3D47] sm:w-[44%] md:w-[29%] lg:w-[27%]">
+     {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/60 bg-[#0F3D47] shadow-[0_18px_45px_rgba(15,61,71,.13)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-[0_25px_55px_rgba(15,61,71,.21)] sm:w-[44%] md:w-[29%] lg:w-[27%]">
        <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F3D47] via-[#0F3D47]/10 to-transparent"/>
        <div className="absolute inset-x-0 bottom-0 p-5 text-[#F4F8FA]"><h3 className="text-xl font-black uppercase leading-tight md:text-2xl">{title}</h3></div>
@@ -75,9 +75,9 @@ function GrosoresSection() {
     <p className="mt-4 max-w-xl text-sm leading-relaxed md:text-base">Dos acabados para distintas necesidades de comodidad.</p>
    </div>
    <div className="mt-8 grid gap-4 md:mt-11 md:grid-cols-2 md:gap-6">
-    {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.5rem] border border-[#0F3D47]/10 bg-white/70 shadow-[0_12px_35px_rgba(15,61,71,.04)]">
+    {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/80 shadow-[0_16px_50px_rgba(15,61,71,.075)] transition-[transform,box-shadow] duration-500 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_24px_55px_rgba(15,61,71,.14)]">
      <div className="relative h-[225px] overflow-hidden bg-[#E8F0F2] sm:h-[270px] md:h-[300px]">
-      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
+      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
 
      </div>
      <div className="p-5 sm:p-7">
@@ -106,7 +106,7 @@ function ModelosMobile() {
      <span className={`rounded-full px-2.5 py-2 text-[11px] font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75'}`}>{name}</span>
     </button>)}
    </nav>
-   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.25rem] bg-[#E7EEF0]">
+   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.25rem] border border-white/80 bg-[#E7EEF0] shadow-[0_16px_38px_rgba(15,61,71,.10)]">
     {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
    </div>
   </div>
@@ -169,7 +169,7 @@ function ModelosScroll() {
       ))}
      </div>
     </div>
-    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] bg-[#F4F8FA] md:col-start-2 md:h-[min(75svh,700px)]">
+    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#F4F8FA] shadow-[0_20px_50px_rgba(15,61,71,.10)] md:col-start-2 md:h-[min(75svh,700px)]">
       {models.map(([name],i)=>(
        <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-[1.16] opacity-100':'pointer-events-none scale-[1.12] opacity-0'}`} aria-hidden={active!==i}/>
       ))}
@@ -201,7 +201,7 @@ export default function CadiTextil(){
  const submit=e=>{e.preventDefault();if(!data.nombre.trim()||!data.fabricacion||!data.unidad||!data.cantidad||(data.modelo==='Futsaleras / Largas'&&!data.variante))return;const message=['Hola, quiero cotizar un pedido de medias.','Nombre: '+data.nombre.trim(),'Modelo: '+data.modelo,...(data.modelo==='Futsaleras / Largas'?['Variante: '+data.variante]:[]),'Tipo de fabricación: '+data.fabricacion,'Cantidad estimada: '+data.cantidad+' '+data.unidad].join('\n');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');};
  return <div className="min-h-screen bg-[#F4F8FA] text-[#0F3D47] antialiased selection:bg-[#C9A66B]">
  <header className={`sticky top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-300 ${scrolled?'border-b border-[#F4F8FA]/10 bg-[#0F3D47]/95 text-[#F4F8FA] shadow-sm backdrop-blur-md':'border-b border-transparent bg-transparent text-[#0F3D47]'}`}>
- <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>Cadi Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="hover:underline">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label={menu?'Cerrar menú':'Abrir menú'} onClick={()=>setMenu(!menu)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/35 md:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">{menu?<path d="M6 6l12 12M18 6L6 18"/>:<path d="M4 6h16M4 12h16M4 18h16"/>}</svg></button></div>
+ <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-6"><a href="#inicio" className="flex items-center gap-3 font-black text-lg"><img src="/logo-cadi.png" alt="" className="h-10 w-10 object-contain"/>Cadi Textil</a><nav aria-label="Navegación principal" className="hidden items-center gap-7 text-sm font-semibold md:flex">{links.map(([href,label])=><a key={href} href={href} className="relative py-2 transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[#C9A66B] after:transition-[width] after:duration-300 hover:text-[#C9A66B] hover:after:w-full focus-visible:after:w-full">{label}</a>)}</nav><a href="#cotizacion" className={`${button} hidden md:inline-flex`}>Cotizar pedido</a><button type="button" aria-expanded={menu} aria-label={menu?'Cerrar menú':'Abrir menú'} onClick={()=>setMenu(!menu)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/35 md:hidden"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">{menu?<path d="M6 6l12 12M18 6L6 18"/>:<path d="M4 6h16M4 12h16M4 18h16"/>}</svg></button></div>
  {menu&&<nav className="grid gap-4 border-t border-[#F4F8FA]/15 bg-[#0F3D47]/95 px-5 py-4 text-[#F4F8FA] shadow-lg backdrop-blur-md md:hidden">{links.map(([href,label])=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}</nav>}
  </header>
  <main id="inicio" className="-mt-[64px] scroll-mt-24 md:-mt-[88px]">
