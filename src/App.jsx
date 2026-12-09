@@ -56,7 +56,6 @@ function FabricationCarousel() {
      {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[72%] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/20 bg-[#EAF2F4] shadow-[0_20px_50px_rgba(0,0,0,.22)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-[0_32px_65px_rgba(0,0,0,.35)] sm:w-[43%] md:w-[29%] lg:w-[27%]">
        <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09272F]/95 via-[#09272F]/10 to-transparent"/>
-       <div className="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-[#F4F8FA]/90 text-xs font-black text-[#0F3D47] backdrop-blur-sm">{String(i%types.length+1).padStart(2,'0')}</div>
        <div className="absolute inset-x-0 bottom-0 p-6 text-[#F4F8FA]"><div className="mb-3 h-[3px] w-8 rounded-full bg-[#C9A66B] transition-[width] duration-500 group-hover:w-16"/><h3 className="max-w-[15ch] text-2xl font-black uppercase leading-[1.05] tracking-[-.03em] md:text-3xl">{title}</h3></div>
      </article>)}
    </div>
@@ -86,8 +85,8 @@ function GrosoresSection() {
    </div>
    <div className="mt-8 grid gap-4 md:mt-11 md:grid-cols-2 md:gap-6">
     {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-[#F4F8FA] shadow-[0_22px_55px_rgba(15,61,71,.11)] transition-[transform,box-shadow] duration-500 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_30px_65px_rgba(15,61,71,.20)]">
-     <div className="relative h-[250px] overflow-hidden bg-[#E8F0F2] sm:h-[300px] md:h-[340px]">
-      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
+     <div className="relative aspect-[16/9] overflow-hidden bg-[#E8F0F2] md:aspect-auto md:h-[340px]">
+      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className={`h-full object-contain object-center md:object-cover transition-transform duration-700 ${o.cushioned?'w-full md:relative md:-ml-5 md:w-[calc(100%+40px)]':'w-full'}`} initial={{scale:1.02,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
 
      </div>
      <div className="p-5 sm:p-7">
@@ -133,7 +132,6 @@ function ModelosSelector() {
     </div>
    </div>
    <div className="relative mt-5 rounded-2xl border border-[#0F3D47]/10 bg-[#F4F8FA]/75 p-5 shadow-sm md:mt-0 md:rounded-3xl md:border-white/80 md:p-6 md:shadow-[0_16px_50px_rgba(15,61,71,.08)]" aria-live="polite" aria-atomic="true">
-    <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
     <h3 className="mt-1 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.4vw,56px)] md:leading-[1.02]">{models[selected][0]}</h3>
     <p className="mt-2 text-sm leading-relaxed md:mt-5 md:text-lg">{models[selected][1]}</p>
    </div>
