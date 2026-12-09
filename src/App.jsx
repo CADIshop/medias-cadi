@@ -86,7 +86,7 @@ function GrosoresSection() {
    <div className="mt-8 grid gap-4 md:mt-11 md:grid-cols-2 md:gap-6">
     {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.75rem] bg-[#F4F8FA] shadow-[0_22px_55px_rgba(15,61,71,.11)] transition-[transform,box-shadow] duration-500 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_30px_65px_rgba(15,61,71,.20)]">
      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E8F0F2] md:aspect-auto md:h-[340px]">
-      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.035]" initial={{scale:1.035,opacity:.75}} whileInView={{scale:1.01,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
+      <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className={`absolute inset-0 block h-full w-full object-cover object-center transition-transform duration-700 ${o.cushioned?"origin-center":"motion-safe:group-hover:scale-[1.035]"}`} initial={{scale:o.cushioned?1.16:1.035,opacity:.75}} whileInView={{scale:o.cushioned?1.12:1.01,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
 
      </div>
      <div className="p-5 sm:p-7">
