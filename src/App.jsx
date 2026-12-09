@@ -76,17 +76,17 @@ function GrosoresSection() {
   {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false,image:'/grosor-liso-detalle.webp'},
   {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true,image:'/grosor-felpa-detalle.webp'}
  ];
- return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F4F8FA] px-5 py-14 text-[#0F3D47] md:px-8 md:py-20">
+ return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F6F0E7] px-5 py-16 text-[#0F3D47] md:px-8 md:py-24">
   <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 8% 8%, rgba(201,166,107,.14), transparent 40%),radial-gradient(ellipse at 94% 86%, rgba(15,61,71,.08), transparent 45%)'}}/>
   <div className="relative mx-auto max-w-6xl">
    <div className="max-w-3xl">
-    <p className="text-xs font-black uppercase tracking-[.21em] text-[#0F3D47]/70">EL DETALLE QUE HACE LA DIFERENCIA</p>
-    <h2 id="grosores-titulo" className="mt-3 text-[clamp(36px,6vw,72px)] font-black leading-[.97] tracking-[-.065em]">Elige el <span className="text-[#0F3D47]/55">grosor ideal.</span></h2>
+    <p className="flex items-center gap-3 text-xs font-black uppercase tracking-[.21em] text-[#0F3D47]/70"><span aria-hidden="true" className="h-[2px] w-8 bg-[#C9A66B]"/>EL DETALLE QUE HACE LA DIFERENCIA</p>
+    <h2 id="grosores-titulo" className="mt-3 text-[clamp(36px,6vw,72px)] font-black leading-[.97] tracking-[-.065em]">La comodidad <span className="text-[#8D9E9E]">se siente.</span></h2>
     <p className="mt-4 max-w-xl text-sm leading-relaxed md:text-base">Dos acabados para distintas necesidades de comodidad.</p>
    </div>
    <div className="mt-8 grid gap-4 md:mt-11 md:grid-cols-2 md:gap-6">
-    {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/80 shadow-[0_16px_50px_rgba(15,61,71,.075)] transition-[transform,box-shadow] duration-500 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_24px_55px_rgba(15,61,71,.14)]">
-     <div className="relative h-[225px] overflow-hidden bg-[#E8F0F2] sm:h-[270px] md:h-[300px]">
+    {options.map((o,i)=><motion.article key={o.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.55,delay:i*.12}} className="group relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-[#F4F8FA] shadow-[0_22px_55px_rgba(15,61,71,.11)] transition-[transform,box-shadow] duration-500 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_30px_65px_rgba(15,61,71,.20)]">
+     <div className="relative h-[250px] overflow-hidden bg-[#E8F0F2] sm:h-[300px] md:h-[340px]">
       <motion.img src={o.image} alt={o.cushioned?'Fotografía de media con planta afelpada y detalle de su tejido interior':'Fotografía de media de tejido liso y delgado'} loading="lazy" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.045]" initial={{scale:1.05,opacity:.75}} whileInView={{scale:1,opacity:1}} viewport={{once:true}} transition={{duration:.75}}/>
 
      </div>
@@ -103,9 +103,10 @@ function GrosoresSection() {
 }
 function ModelosMobile() {
  const [selected,setSelected]=useState(0);
- return <section aria-label="Modelos de medias" className="bg-[#F4F8FA] px-4 py-10 text-[#0F3D47] md:hidden">
-  <p className="text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70">Nuestros modelos</p>
-  <h2 className="mt-2 text-4xl font-black leading-none tracking-[-.06em]">Modelos de medias</h2>
+ return <section aria-label="Modelos de medias" className="relative overflow-hidden bg-[#ECEBE5] px-4 py-14 text-[#0F3D47] md:hidden">
+  <div aria-hidden="true" className="pointer-events-none absolute -right-12 top-4 select-none text-[125px] font-black leading-none tracking-[-.1em] text-[#0F3D47]/[.035]">05</div>
+  <p className="relative flex items-center gap-2 text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70"><span className="h-[2px] w-8 bg-[#C9A66B]"/>Nuestros modelos</p>
+  <h2 className="relative mt-3 text-[clamp(40px,11vw,60px)] font-black leading-[.9] tracking-[-.075em]">Una altura.<br/><span className="text-[#779196]">Tu estilo.</span></h2>
   <p className="mt-3 text-sm leading-relaxed">Toca un modelo para conocer sus características.</p>
   <div className="mt-6 grid grid-cols-[minmax(118px,.8fr)_minmax(0,1.2fr)] items-center gap-3">
    <nav aria-label="Selecciona el modelo" className="relative pl-5">
@@ -116,11 +117,11 @@ function ModelosMobile() {
      <span className={`rounded-full px-2.5 py-2 text-[11px] font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75'}`}>{name}</span>
     </button>)}
    </nav>
-   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.25rem] border border-white/80 bg-[#E7EEF0] shadow-[0_16px_38px_rgba(15,61,71,.10)]">
+   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.75rem] border-[5px] border-white/80 bg-[#E7EEF0] shadow-[0_22px_55px_rgba(15,61,71,.20)]">
     {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
    </div>
   </div>
-  <div className="mt-5" aria-live="polite" aria-atomic="true">
+  <div className="relative mt-5 rounded-2xl border border-[#0F3D47]/10 bg-[#F4F8FA]/75 p-5 shadow-sm" aria-live="polite" aria-atomic="true">
    <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
    <h3 className="mt-1 text-3xl font-black tracking-[-.05em]">{models[selected][0]}</h3>
    <p className="mt-2 text-sm leading-relaxed">{models[selected][1]}</p>
@@ -161,12 +162,13 @@ function ModelosScroll() {
   window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-82+available*p,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  };
  return (
- <section ref={section} aria-label="Modelos de medias con desplazamiento" className="relative hidden bg-[#F4F8FA] md:block md:h-[410vh] md:min-h-[2300px]">
-  <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden">
+ <section ref={section} aria-label="Modelos de medias con desplazamiento" className="relative hidden bg-[#ECEBE5] md:block md:h-[410vh] md:min-h-[2300px]">
+  <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden" style={{backgroundImage:"radial-gradient(ellipse at 68% 45%, rgba(201,166,107,.16), transparent 52%), linear-gradient(125deg,#ECEBE5,#F4F8FA)"}}>
+   <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 text-[clamp(170px,25vw,400px)] font-black leading-none tracking-[-.1em] text-[#0F3D47]/[.035]">MODELOS</div>
    <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
     <div className="self-center">
-     <p className="mb-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs">Nuestros modelos</p>
-     <h2 className="text-[clamp(24px,3.3vw,53px)] font-black leading-[.99] tracking-[-.06em]">Modelos<br/>de medias</h2>
+     <p className="mb-3 flex items-center gap-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs"><span className="h-[2px] w-7 bg-[#C9A66B]"/>Nuestros modelos</p>
+     <h2 className="text-[clamp(30px,4vw,60px)] font-black leading-[.91] tracking-[-.07em]">Una altura.<br/><span className="text-[#779196]">Tu estilo.</span></h2>
      <p className="mt-3 hidden max-w-[200px] text-sm leading-relaxed md:block">Descubre la altura ideal para tu producto.</p>
      <div className="relative mt-6 pl-4 md:mt-9 md:pl-6">
       <div aria-hidden="true" className="absolute bottom-[16px] left-[5px] top-[16px] w-[2px] bg-[#0F3D47]/20 md:left-[9px]"/>
@@ -179,12 +181,12 @@ function ModelosScroll() {
       ))}
      </div>
     </div>
-    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#F4F8FA] shadow-[0_20px_50px_rgba(15,61,71,.10)] md:col-start-2 md:h-[min(75svh,700px)]">
+    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[2rem] border-[8px] border-white/80 bg-[#F4F8FA] shadow-[0_28px_75px_rgba(15,61,71,.22)] md:col-start-2 md:h-[min(75svh,700px)]">
       {models.map(([name],i)=>(
        <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-[1.16] opacity-100':'pointer-events-none scale-[1.12] opacity-0'}`} aria-hidden={active!==i}/>
       ))}
     </div>
-    <div className="col-span-2 self-center md:col-span-1 md:col-start-3">
+    <div className="relative col-span-2 self-center md:col-span-1 md:col-start-3 md:rounded-3xl md:border md:border-white/80 md:bg-[#F4F8FA]/70 md:p-6 md:shadow-[0_16px_50px_rgba(15,61,71,.08)] md:backdrop-blur-md">
      <p className="text-xs font-black uppercase tracking-[.25em] text-[#C9A66B]">MODELO {String(active+1).padStart(2,'0')}</p>
      <div aria-live="polite" aria-atomic="true">
       <h3 className="mt-2 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.5vw,58px)] md:leading-[1.02]">{models[active][0]}</h3>
@@ -220,19 +222,20 @@ export default function CadiTextil(){
  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
   {[[8,24,22],[86,16,28],[91,72,20],[7,83,26],[63,90,16]].map(([x,y,size],i)=><svg key={i} className="absolute text-[#0F3D47]" style={{left:x+'%',top:y+'%',width:size,height:size,opacity:.10}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M9 5l3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3"/></svg>)}
  </div>
- <div className="relative mx-auto max-w-[1440px] px-5 pb-8 pt-[86px] sm:pt-[96px] md:min-h-[808px] md:px-12 md:pt-[95px]">
- <p className="relative z-20 text-[10px] font-bold uppercase tracking-[.14em] text-[#0F3D47] sm:text-xs sm:tracking-[.24em]">CADI / Edición navideña 2026</p>
- <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[105px] sm:top-[116px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
+ <div aria-hidden="true" className="pointer-events-none absolute -right-[16%] top-[17%] z-0 h-[420px] w-[420px] rounded-full border-[45px] border-[#C9A66B]/10 blur-[2px] md:right-[1%] md:h-[700px] md:w-[700px] md:border-[65px]"/>
+ <div className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-[86px] sm:pt-[96px] md:min-h-[808px] md:px-12 md:pb-16 md:pt-[95px]">
+ <p className="relative z-20 inline-flex items-center gap-2 rounded-full border border-[#0F3D47]/15 bg-white/70 px-3 py-2 text-[10px] font-black uppercase tracking-[.11em] text-[#0F3D47] shadow-[0_4px_22px_rgba(15,61,71,.06)] backdrop-blur-sm sm:text-xs sm:tracking-[.2em]">CADI / Edición navideña 2026</p>
+ <motion.div aria-hidden="true" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}} className="pointer-events-none absolute inset-x-0 top-[120px] sm:top-[131px] md:top-[78px] text-center font-black leading-none tracking-[-.075em] text-[#0F3D47]" style={{fontSize:'clamp(62px, 20vw, 280px)'}}>NAVIDAD</motion.div>
  <motion.div initial={{y:18}} animate={{y:0}} transition={{duration:.9}} className="relative z-10 mx-auto mt-8 h-[290px] w-full sm:h-[380px] md:absolute md:right-[80px] md:top-[12%] md:mt-0 md:h-[80%] md:w-[60%]">
  <img src="/navidad-portada.png" alt="Medias de la colección navideña CADI" className="h-full w-full object-contain object-center md:object-right" style={{opacity:1,maskImage:'none',WebkitMaskImage:'none'}}/>
  </motion.div>
  <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[245px] md:w-[40%]">
- <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p>
-   <h1 className="mt-2 text-4xl font-black leading-none tracking-tight md:text-5xl">¡Una oferta de locura!</h1>
+ <div className="mb-3 flex items-center gap-2"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#C9A66B] shadow-[0_0_0_5px_#C9A66B33]"/><p className="text-[11px] font-black uppercase tracking-[.17em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p></div>
+   <h1 className="mt-2 max-w-[12ch] text-[clamp(40px,5vw,70px)] font-black leading-[.94] tracking-[-.065em]">¡Una oferta de locura!</h1>
  <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 md:max-w-[390px]">
- <div className="rounded-xl border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] px-4 py-2 backdrop-blur-sm sm:px-5 sm:py-2.5"><p className="text-sm">1 par</p><p className="text-2xl font-black sm:text-3xl">S/ 15.00</p></div>
- <div className="rounded-xl border border-[#0F3D47]/20 bg-[#0F3D47]/[.10] px-4 py-2 backdrop-blur-sm sm:px-5 sm:py-2.5"><p className="text-sm">3 pares</p><p className="text-2xl font-black sm:text-3xl">S/ 25.00</p></div>
- <div className="col-span-2 rounded-xl border border-[#C9A66B]/60 bg-[#C9A66B]/[.38] px-4 py-2.5 text-[#0F3D47] backdrop-blur-md sm:px-5 sm:py-3"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-4xl font-black tracking-tight sm:text-5xl">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
+ <div className="rounded-2xl border border-white/70 bg-white/65 px-4 py-3 shadow-[0_12px_30px_rgba(15,61,71,.10)] backdrop-blur-xl sm:px-5 sm:py-3"><p className="text-sm">1 par</p><p className="text-2xl font-black sm:text-3xl">S/ 15.00</p></div>
+ <div className="rounded-2xl border border-white/70 bg-white/65 px-4 py-3 shadow-[0_12px_30px_rgba(15,61,71,.10)] backdrop-blur-xl sm:px-5 sm:py-3"><p className="text-sm">3 pares</p><p className="text-2xl font-black sm:text-3xl">S/ 25.00</p></div>
+ <div className="col-span-2 rounded-2xl border border-[#C9A66B]/80 bg-[#C9A66B]/75 px-4 py-3 text-[#0F3D47] shadow-[0_14px_40px_rgba(15,61,71,.13)] backdrop-blur-md sm:px-5 sm:py-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-4xl font-black tracking-tight sm:text-5xl">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
  </div>
  <p className="mt-4 text-sm font-semibold">Lima: desde 1 par · Provincias: desde 1 docena.</p>
  <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero conocer los 6 diseños de medias navideñas y realizar un pedido.')}`} target="_blank" rel="noopener noreferrer" className={`${button} mt-4 w-full sm:w-auto`}>Pedir por WhatsApp ↗</a>
