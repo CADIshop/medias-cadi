@@ -76,8 +76,8 @@ function GrosoresSection() {
   {title:'Liso',sub:'Ligero y fresco',tag:'TEJIDO DELGADO',desc:'Tejido ligero que favorece la frescura y la ventilación. Ideal para uso diario y climas cálidos.',cushioned:false,image:'/grosor-liso-detalle.webp'},
   {title:'Felpa',sub:'Suavidad acolchada',tag:'PLANTA AFELPADA',desc:'Planta interior afelpada que brinda mayor suavidad y amortiguación al caminar. Ideal para actividad y uso prolongado.',cushioned:true,image:'/grosor-felpa-detalle.webp'}
  ];
- return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F6F0E7] px-5 py-16 text-[#0F3D47] md:px-8 md:py-24">
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 8% 8%, rgba(201,166,107,.14), transparent 40%),radial-gradient(ellipse at 94% 86%, rgba(15,61,71,.08), transparent 45%)'}}/>
+ return <section id="grosores" aria-labelledby="grosores-titulo" className="relative isolate overflow-hidden bg-[#F4F8FA] px-5 py-16 text-[#0F3D47] md:px-8 md:py-24">
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 8% 8%, rgba(255,255,255,.80), transparent 40%),radial-gradient(ellipse at 94% 86%, rgba(15,61,71,.045), transparent 45%)'}}/>
   <div className="relative mx-auto max-w-6xl">
    <div className="max-w-3xl">
     <p className="flex items-center gap-3 text-xs font-black uppercase tracking-[.21em] text-[#0F3D47]/70"><span aria-hidden="true" className="h-[2px] w-8 bg-[#C9A66B]"/>EL DETALLE QUE HACE LA DIFERENCIA</p>
@@ -101,104 +101,45 @@ function GrosoresSection() {
   </div>
  </section>;
 }
-function ModelosMobile() {
+function ModelosSelector() {
  const [selected,setSelected]=useState(0);
- return <section aria-label="Modelos de medias" className="relative overflow-hidden bg-[#ECEBE5] px-4 py-14 text-[#0F3D47] md:hidden">
-  <div aria-hidden="true" className="pointer-events-none absolute -right-12 top-4 select-none text-[125px] font-black leading-none tracking-[-.1em] text-[#0F3D47]/[.035]">05</div>
-  <p className="relative flex items-center gap-2 text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70"><span className="h-[2px] w-8 bg-[#C9A66B]"/>Nuestros modelos</p>
-  <h2 className="relative mt-3 text-[clamp(40px,11vw,60px)] font-black leading-[.9] tracking-[-.075em]">Una altura.<br/><span className="text-[#779196]">Tu estilo.</span></h2>
-  <p className="mt-3 text-sm leading-relaxed">Toca un modelo para conocer sus características.</p>
-  <div className="mt-6 grid grid-cols-[minmax(118px,.8fr)_minmax(0,1.2fr)] items-center gap-3">
-   <nav aria-label="Selecciona el modelo" className="relative pl-5">
-    <div aria-hidden="true" className="absolute bottom-5 left-[6px] top-5 w-[2px] bg-[#0F3D47]/20"/>
-    <div aria-hidden="true" className="absolute left-[6px] top-5 w-[2px] bg-[#C9A66B] transition-[height] duration-300" style={{height:`calc((100% - 40px) * ${selected/(models.length-1)})`}}/>
-    {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className="relative flex min-h-[58px] w-full items-center py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47]">
-     <span aria-hidden="true" className={`absolute -left-[20px] h-[14px] w-[14px] rounded-full border-2 transition-colors ${selected===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
-     <span className={`rounded-full px-2.5 py-2 text-[11px] font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75'}`}>{name}</span>
-    </button>)}
-   </nav>
-   <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.75rem] border-[5px] border-white/80 bg-[#E7EEF0] shadow-[0_22px_55px_rgba(15,61,71,.20)]">
-    {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
+ return <section aria-label="Modelos de medias" className="relative overflow-hidden bg-[#ECEBE5] px-4 py-14 text-[#0F3D47] md:px-8 md:py-20">
+  <div aria-hidden="true" className="pointer-events-none absolute -right-12 top-4 select-none text-[125px] font-black leading-none tracking-[-.1em] text-[#0F3D47]/[.035] md:text-[280px]">05</div>
+  <div className="relative mx-auto max-w-[1380px] md:grid md:grid-cols-[minmax(190px,.85fr)_minmax(300px,1.2fr)_minmax(230px,.9fr)] md:items-center md:gap-8 lg:gap-12">
+   <div className="md:self-center">
+    <p className="relative flex items-center gap-2 text-[11px] font-black uppercase tracking-[.2em] text-[#0F3D47]/70"><span className="h-[2px] w-8 bg-[#C9A66B]"/>Nuestros modelos</p>
+    <h2 className="relative mt-3 text-[clamp(40px,5vw,68px)] font-black leading-[.9] tracking-[-.075em]">Una altura.<br/><span className="text-[#779196]">Tu estilo.</span></h2>
+    <p className="mt-3 text-sm leading-relaxed">Toca un modelo para conocer sus características.</p>
+    <nav aria-label="Selecciona el modelo" className="relative mt-6 hidden pl-5 md:block">
+     <div aria-hidden="true" className="absolute bottom-5 left-[6px] top-5 w-[2px] bg-[#0F3D47]/20"/>
+     <div aria-hidden="true" className="absolute left-[6px] top-5 w-[2px] bg-[#C9A66B] transition-[height] duration-300" style={{height:`calc((100% - 40px) * ${selected/(models.length-1)})`}}/>
+     {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className="relative flex min-h-[68px] w-full items-center py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47]">
+      <span aria-hidden="true" className={`absolute -left-[20px] h-[14px] w-[14px] rounded-full border-2 transition-colors ${selected===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
+      <span className={`rounded-full px-3 py-2 text-sm font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75 hover:text-[#0F3D47]'}`}>{name}</span>
+     </button>)}
+    </nav>
    </div>
-  </div>
-  <div className="relative mt-5 rounded-2xl border border-[#0F3D47]/10 bg-[#F4F8FA]/75 p-5 shadow-sm" aria-live="polite" aria-atomic="true">
-   <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
-   <h3 className="mt-1 text-3xl font-black tracking-[-.05em]">{models[selected][0]}</h3>
-   <p className="mt-2 text-sm leading-relaxed">{models[selected][1]}</p>
+   <div className="mt-6 grid grid-cols-[minmax(118px,.8fr)_minmax(0,1.2fr)] items-center gap-3 md:mt-0 md:block">
+    <nav aria-label="Selecciona el modelo en móvil" className="relative pl-5 md:hidden">
+     <div aria-hidden="true" className="absolute bottom-5 left-[6px] top-5 w-[2px] bg-[#0F3D47]/20"/>
+     <div aria-hidden="true" className="absolute left-[6px] top-5 w-[2px] bg-[#C9A66B] transition-[height] duration-300" style={{height:`calc((100% - 40px) * ${selected/(models.length-1)})`}}/>
+     {models.map(([name],i)=><button key={name} type="button" onClick={()=>setSelected(i)} aria-pressed={selected===i} className="relative flex min-h-[58px] w-full items-center py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F3D47]">
+      <span aria-hidden="true" className={`absolute -left-[20px] h-[14px] w-[14px] rounded-full border-2 transition-colors ${selected===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
+      <span className={`rounded-full px-2.5 py-2 text-[11px] font-bold leading-tight transition-colors ${selected===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75'}`}>{name}</span>
+     </button>)}
+    </nav>
+    <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden rounded-[1.75rem] border-[5px] border-white/80 bg-[#E7EEF0] shadow-[0_22px_55px_rgba(15,61,71,.20)] md:aspect-[4/5] md:max-h-[640px] md:border-[8px]">
+     {models.map(([name],i)=><img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} aria-hidden={selected!==i} className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 motion-reduce:transition-none ${selected===i?'opacity-100':'pointer-events-none opacity-0'}`}/>)}
+    </div>
+   </div>
+   <div className="relative mt-5 rounded-2xl border border-[#0F3D47]/10 bg-[#F4F8FA]/75 p-5 shadow-sm md:mt-0 md:rounded-3xl md:border-white/80 md:p-6 md:shadow-[0_16px_50px_rgba(15,61,71,.08)]" aria-live="polite" aria-atomic="true">
+    <p className="text-[11px] font-black uppercase tracking-[.17em] text-[#B48C4F]">MODELO {String(selected+1).padStart(2,'0')}</p>
+    <h3 className="mt-1 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.4vw,56px)] md:leading-[1.02]">{models[selected][0]}</h3>
+    <p className="mt-2 text-sm leading-relaxed md:mt-5 md:text-lg">{models[selected][1]}</p>
+   </div>
   </div>
  </section>;
 }
-function ModelosScroll() {
- const section = useRef(null);
- const [active,setActive] = useState(0);
- const [progress,setProgress] = useState(0);
- const visible = useRef(0);
- useEffect(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  const update = () => {
-   frame = 0;
-   const el=section.current;
-   if(!el) return;
-   const view=Math.max(300,window.innerHeight-82);
-   const total=Math.max(1,el.offsetHeight-view);
-   const start=el.getBoundingClientRect().top-82;
-   const p=Math.max(0,Math.min(1,-start/total));
-   setProgress(p);
-   const step=Math.min(models.length-1,Math.floor((p+0.00001)*models.length));
-   if(visible.current!==step) {visible.current=step;setActive(step);}
-  };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  update();
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(frame)cancelAnimationFrame(frame);};
- },[]);
- const navigate=(index)=>{
-  const el=section.current;if(!el)return;
-  const view=Math.max(300,window.innerHeight-82);
-  const available=Math.max(1,el.offsetHeight-view);
-  const p=(index+0.35)/models.length;
-  window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-82+available*p,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- };
- return (
- <section ref={section} aria-label="Modelos de medias con desplazamiento" className="relative hidden bg-[#ECEBE5] md:block md:h-[410vh] md:min-h-[2300px]">
-  <div className="sticky top-[82px] flex h-[calc(100svh-82px)] min-h-[460px] items-center overflow-hidden" style={{backgroundImage:"radial-gradient(ellipse at 68% 45%, rgba(201,166,107,.16), transparent 52%), linear-gradient(125deg,#ECEBE5,#F4F8FA)"}}>
-   <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 text-[clamp(170px,25vw,400px)] font-black leading-none tracking-[-.1em] text-[#0F3D47]/[.035]">MODELOS</div>
-   <div className="mx-auto grid h-full w-full max-w-[1380px] grid-cols-[minmax(110px,.85fr)_minmax(0,1.7fr)] items-center gap-3 px-4 py-6 md:grid-cols-[minmax(220px,.85fr)_minmax(270px,1.2fr)_minmax(240px,.9fr)] md:gap-9 md:px-10">
-    <div className="self-center">
-     <p className="mb-3 flex items-center gap-2 text-[10px] font-black uppercase tracking-[.21em] text-[#0F3D47]/70 md:text-xs"><span className="h-[2px] w-7 bg-[#C9A66B]"/>Nuestros modelos</p>
-     <h2 className="text-[clamp(30px,4vw,60px)] font-black leading-[.91] tracking-[-.07em]">Una altura.<br/><span className="text-[#779196]">Tu estilo.</span></h2>
-     <p className="mt-3 hidden max-w-[200px] text-sm leading-relaxed md:block">Descubre la altura ideal para tu producto.</p>
-     <div className="relative mt-6 pl-4 md:mt-9 md:pl-6">
-      <div aria-hidden="true" className="absolute bottom-[16px] left-[5px] top-[16px] w-[2px] bg-[#0F3D47]/20 md:left-[9px]"/>
-      <div aria-hidden="true" className="absolute left-[5px] top-[16px] w-[2px] bg-[#C9A66B] transition-[height] duration-200 md:left-[9px]" style={{height:`calc((100% - 32px) * ${progress})`}}/>
-      {models.map(([name],i)=>(
-       <button key={name} type="button" onClick={()=>navigate(i)} aria-current={active===i?'step':undefined} className="relative flex min-h-12 w-full items-center py-2 text-left md:min-h-[68px]">
-        <span aria-hidden="true" className={`absolute -left-[14px] h-[13px] w-[13px] rounded-full border-2 md:-left-[20px] md:h-[20px] md:w-[20px] ${active===i?'border-[#C9A66B] bg-[#C9A66B] shadow-[0_0_0_4px_#C9A66B44]':'border-[#0F3D47] bg-[#F4F8FA]'}`}/>
-        <span className={`rounded-full px-2 py-1 text-[11px] font-bold leading-tight transition-all md:px-3 md:py-2 md:text-sm ${active===i?'bg-[#C9A66B] text-[#0F3D47]':'text-[#0F3D47]/75 hover:text-[#0F3D47]'}`}>{name}</span>
-       </button>
-      ))}
-     </div>
-    </div>
-    <div className="relative col-start-2 flex min-h-0 h-[min(44svh,400px)] items-center justify-center overflow-hidden rounded-[2rem] border-[8px] border-white/80 bg-[#F4F8FA] shadow-[0_28px_75px_rgba(15,61,71,.22)] md:col-start-2 md:h-[min(75svh,700px)]">
-      {models.map(([name],i)=>(
-       <img key={name} src={modelImages[i]} alt={name+' de color entero'} loading={i===0?'eager':'lazy'} className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-500 motion-reduce:transition-none ${active===i?'scale-[1.16] opacity-100':'pointer-events-none scale-[1.12] opacity-0'}`} aria-hidden={active!==i}/>
-      ))}
-    </div>
-    <div className="relative col-span-2 self-center md:col-span-1 md:col-start-3 md:rounded-3xl md:border md:border-white/80 md:bg-[#F4F8FA]/70 md:p-6 md:shadow-[0_16px_50px_rgba(15,61,71,.08)] md:backdrop-blur-md">
-     <p className="text-xs font-black uppercase tracking-[.25em] text-[#C9A66B]">MODELO {String(active+1).padStart(2,'0')}</p>
-     <div aria-live="polite" aria-atomic="true">
-      <h3 className="mt-2 text-3xl font-black tracking-[-.05em] md:text-[clamp(32px,3.5vw,58px)] md:leading-[1.02]">{models[active][0]}</h3>
-      <p className="mt-3 max-w-lg text-sm leading-relaxed md:mt-6 md:text-lg">{models[active][1]}</p>
-     </div>
-     <button type="button" onClick={()=>active<models.length-1?navigate(active+1):document.getElementById('cotizacion')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} className="mt-5 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[.14em] text-[#0F3D47] transition-colors hover:text-[#C9A66B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><span>SIGUIENTE</span><span aria-hidden="true">↓</span></button>
-    </div>
-   </div>
-  </div>
- </section>);
-}
-
 export default function CadiTextil(){
  const [menu,setMenu]=useState(false);
  const [scrolled,setScrolled]=useState(false);
@@ -243,7 +184,7 @@ export default function CadiTextil(){
  </motion.div>
  </div></section>
  <FabricationCarousel/>
- <div id="modelos" className="scroll-mt-[82px]"><ModelosMobile/><ModelosScroll/></div>
+ <div id="modelos" className="scroll-mt-[82px]"><ModelosSelector/></div>
  <GrosoresSection/>
  <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(120px,20vw,330px)] font-black leading-none tracking-[-.09em] text-white/[.045]">COTIZA</div>
