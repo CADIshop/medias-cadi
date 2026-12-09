@@ -39,18 +39,28 @@ function FabricationCarousel() {
    frame=requestAnimationFrame(tick);
    return ()=>cancelAnimationFrame(frame);
  }, []);
- return <section id="personalizacion" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#F4F8FA] via-[#EAF2F3] to-[#F4F8FA] py-12 md:py-20">
-   <div className="px-5 text-center">
-     <p className="text-xs font-bold uppercase tracking-[.2em]">Tu diseño. Nuestra fabricación.</p>
-     <h2 className="mt-2 text-4xl font-black uppercase tracking-[-.05em] md:text-5xl">Tipos de fabricación</h2>
+ return <section id="personalizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] py-16 text-[#F4F8FA] md:py-24">
+   <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-16 select-none text-[clamp(180px,24vw,390px)] font-black leading-none tracking-[-.1em] text-white/[.035]">CADI</div>
+   <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{backgroundImage:'radial-gradient(ellipse at 90% 10%, rgba(201,166,107,.20), transparent 45%),radial-gradient(ellipse at 5% 92%, rgba(155,212,217,.12), transparent 42%)'}}/>
+   <div className="relative mx-auto mb-10 grid max-w-6xl gap-5 px-5 md:mb-14 md:grid-cols-[1.15fr_.85fr] md:items-end md:px-8">
+    <div>
+      <p className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[.22em] text-[#D5B57F]"><span aria-hidden="true" className="h-[2px] w-8 bg-[#C9A66B]"/>HECHO A TU MEDIDA</p>
+      <h2 className="mt-5 max-w-3xl text-[clamp(44px,6.5vw,88px)] font-black uppercase leading-[.9] tracking-[-.075em]">Una media.<br/><span className="text-[#C9A66B]">Infinitas ideas.</span></h2>
+    </div>
+    <div className="md:pb-2">
+      <p className="max-w-sm text-base leading-relaxed text-[#DCE9EB]">Cuatro formas de llevar tu diseño del concepto al tejido.</p>
+      <div className="mt-5 flex items-center gap-3 text-[11px] font-black uppercase tracking-[.16em] text-[#C9A66B]"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#C9A66B]"/> TIPOS DE FABRICACIÓN <span aria-hidden="true" className="h-px flex-1 bg-white/20"/></div>
+    </div>
    </div>
-   <div ref={track} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} tabIndex={0} role="region" aria-label="Carrusel infinito de tipos de fabricación" className="mx-auto mt-7 flex max-w-[1440px] relative gap-4 overflow-x-auto px-5 pb-3 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'}}>
-     {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[76%] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/60 bg-[#0F3D47] shadow-[0_18px_45px_rgba(15,61,71,.13)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-[0_25px_55px_rgba(15,61,71,.21)] sm:w-[44%] md:w-[29%] lg:w-[27%]">
-       <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
-       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F3D47] via-[#0F3D47]/10 to-transparent"/>
-       <div className="absolute inset-x-0 bottom-0 p-5 text-[#F4F8FA]"><h3 className="text-xl font-black uppercase leading-tight md:text-2xl">{title}</h3></div>
+   <div ref={track} onMouseEnter={()=>{if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)paused.current=true;}} onMouseLeave={()=>{paused.current=false;}} tabIndex={0} role="region" aria-label="Carrusel infinito de tipos de fabricación" className="relative mx-auto flex max-w-[1440px] gap-4 overflow-x-auto px-5 pb-8 md:gap-5 md:px-8" style={{scrollbarWidth:'none',maskImage:'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',WebkitMaskImage:'linear-gradient(to right, transparent, black 4%, black 96%, transparent)'}}>
+     {[...types,...types,...types,...types].map(([title,file],i)=><article key={`${file}-${i}`} aria-hidden={i>=4?true:undefined} className="group relative isolate aspect-[3/4] w-[72%] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/20 bg-[#EAF2F4] shadow-[0_20px_50px_rgba(0,0,0,.22)] transition-[transform,box-shadow] duration-500 ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-[0_32px_65px_rgba(0,0,0,.35)] sm:w-[43%] md:w-[29%] lg:w-[27%]">
+       <img src={`/${file}`} alt={title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
+       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09272F]/95 via-[#09272F]/10 to-transparent"/>
+       <div className="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-[#F4F8FA]/90 text-xs font-black text-[#0F3D47] backdrop-blur-sm">{String(i%types.length+1).padStart(2,'0')}</div>
+       <div className="absolute inset-x-0 bottom-0 p-6 text-[#F4F8FA]"><div className="mb-3 h-[3px] w-8 rounded-full bg-[#C9A66B] transition-[width] duration-500 group-hover:w-16"/><h3 className="max-w-[15ch] text-2xl font-black uppercase leading-[1.05] tracking-[-.03em] md:text-3xl">{title}</h3></div>
      </article>)}
    </div>
+   <div className="relative mx-auto mt-1 flex max-w-6xl items-center justify-between gap-3 px-5 text-[10px] font-bold uppercase tracking-[.2em] text-[#F4F8FA]/55 md:px-8"><span>Diseña lo que imaginas.</span><span className="inline-flex items-center gap-2 text-[#C9A66B]"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C9A66B]"/> CADI TEXTIL</span></div>
  </section>;
 }
 
