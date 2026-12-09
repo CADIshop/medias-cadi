@@ -292,7 +292,7 @@ export default function CadiTextil(){
   </div>
  </section>
  </main>
- <footer className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#E9D7B8] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.62), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.08), transparent 40%),linear-gradient(125deg,#E9D7B8,#F4E8D7)'}}>
+ <footer className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.85), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.045), transparent 40%),linear-gradient(125deg,#F4F8FA,#F4F8FA)'}}>
  <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(150px,27vw,440px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.055]">CADI</div>
  <div className="relative mx-auto max-w-6xl px-5 pb-7 pt-16 md:px-8 md:pb-9 md:pt-24">
   <div className="grid gap-7 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-10">
