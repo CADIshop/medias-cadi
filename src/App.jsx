@@ -245,25 +245,25 @@ export default function CadiTextil(){
  <FabricationCarousel/>
  <div id="modelos" className="scroll-mt-[82px]"><ModelosMobile/><ModelosScroll/></div>
  <GrosoresSection/>
- <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.14), transparent 40%), radial-gradient(ellipse at 94% 85%, rgba(15,61,71,.10), transparent 48%), linear-gradient(145deg,#F4F8FA,#EAF2F4)'}}>
-  <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(100px,20vw,330px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">COTIZA</div>
-  <div className="relative mx-auto grid max-w-6xl gap-5 px-5 py-10 md:grid-cols-[.75fr_1.25fr] md:items-center md:gap-12 md:px-8 md:py-20">
+ <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
+  <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(120px,20vw,330px)] font-black leading-none tracking-[-.09em] text-white/[.045]">COTIZA</div>
+  <div className="relative mx-auto grid max-w-6xl gap-9 px-5 py-16 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-14 md:px-8 md:py-24">
    <div className="relative">
-    <p className="mb-2 text-xs font-black uppercase tracking-[.22em] text-[#0F3D47]/70 md:mb-4">FABRICAMOS PARA TU MARCA</p>
-    <h2 className="text-4xl font-black leading-[.98] tracking-[-.065em] sm:text-5xl md:text-[clamp(46px,5vw,75px)]">Cotiza<br/><span className="text-[#0F3D47]/60">tu pedido.</span></h2>
-    <p className="mt-3 max-w-sm text-base leading-snug md:mt-5 md:max-w-xs md:leading-relaxed">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
+    <p className="mb-4 flex items-center gap-3 text-xs font-black uppercase tracking-[.22em] text-[#C9A66B] md:mb-5"><span aria-hidden="true" className="h-[2px] w-8 bg-[#C9A66B]"/>FABRICAMOS PARA TU MARCA</p>
+    <h2 className="text-[clamp(48px,6vw,86px)] font-black leading-[.92] tracking-[-.075em]">Hagamos<br/><span className="text-[#C9A66B]">tu idea real.</span></h2>
+    <p className="mt-6 max-w-sm text-base leading-relaxed text-[#DCE9EB] md:mt-7">Elige tu modelo y una cantidad aproximada. Te atenderemos directamente por WhatsApp.</p>
     <div className="mt-5 hidden h-[3px] w-16 rounded-full bg-[#C9A66B] md:mt-8 md:block"/>
-    <div className="mt-4 hidden gap-2 text-sm md:mt-7 md:grid md:gap-3">
-     <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
+    <div className="mt-4 hidden gap-2 text-sm text-[#DCE9EB] md:mt-7 md:grid md:gap-3">
+     <a href={`https://wa.me/${phone}`} className="font-bold text-[#C9A66B] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
      <span>Perú</span>
     </div>
    </div>
-   <form onSubmit={submit} className="relative grid gap-5 rounded-3xl border border-[#0F3D47]/15 bg-white/75 p-5 shadow-[0_20px_65px_rgba(15,61,71,.08)] backdrop-blur-md sm:grid-cols-2 sm:p-8">
-    <div aria-hidden="true" className="absolute inset-x-8 top-0 h-[3px] rounded-b-full bg-[#C9A66B]"/>
+   <form onSubmit={submit} className="relative grid gap-5 rounded-[2rem] border border-white/80 bg-[#F4F8FA] p-5 text-[#0F3D47] shadow-[0_32px_85px_rgba(0,0,0,.28)] sm:grid-cols-2 sm:p-8 md:rotate-[.35deg]">
+    <div aria-hidden="true" className="absolute inset-x-8 top-0 h-[5px] rounded-b-full bg-[#C9A66B]"/>
     <div className="sm:col-span-2">
      <p className="text-[11px] font-black uppercase tracking-[.18em] text-[#0F3D47]/65">SOLICITUD DE COTIZACIÓN</p>
-     <h3 className="mt-1 text-xl font-black tracking-tight">Cuéntanos qué necesitas</h3>
+     <h3 className="mt-2 text-2xl font-black tracking-[-.04em] md:text-3xl">Cuéntanos qué necesitas</h3>
     </div>
     <label className="grid gap-2 text-sm font-bold sm:col-span-2">Nombre o empresa<input className={field} name="nombre" autoComplete="name" value={data.nombre} onChange={update} required placeholder="Tu nombre o empresa"/></label>
     <label className="grid gap-2 text-sm font-bold sm:col-span-2">Modelo de medias<select className={field} name="modelo" value={data.modelo} onChange={update}>{models.map(([x])=><option key={x}>{x}</option>)}</select></label>
@@ -284,26 +284,26 @@ export default function CadiTextil(){
     <p className="text-center text-xs text-[#0F3D47]/65 sm:col-span-2">La cantidad es aproximada; podrás confirmarla al solicitar tu cotización.</p>
    </form>
        <div className="mt-2 h-[3px] w-16 rounded-full bg-[#C9A66B] md:hidden"/>
-   <div className="mt-1 grid gap-2 px-1 text-sm md:hidden">
-     <a href={`https://wa.me/${phone}`} className="font-bold text-[#0F3D47] hover:underline">+51 930 967 608</a>
+   <div className="mt-1 grid gap-2 px-1 text-sm text-[#DCE9EB] md:hidden">
+     <a href={`https://wa.me/${phone}`} className="font-bold text-[#C9A66B] hover:underline">+51 930 967 608</a>
      <a href="mailto:ventas@caditextil.com" className="hover:underline">ventas@caditextil.com</a>
      <span>Perú</span>
     </div>
   </div>
  </section>
  </main>
- <footer className="relative isolate overflow-hidden border-t border-[#0F3D47]/10 bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 12% 10%, rgba(201,166,107,.17), transparent 43%),radial-gradient(ellipse at 90% 100%, rgba(15,61,71,.10), transparent 45%),linear-gradient(150deg,#F4F8FA 15%,#EAF2F4 100%)'}}>
- <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(110px,21vw,340px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.035]">CADI</div>
- <div className="relative mx-auto max-w-6xl px-5 pb-6 pt-12 md:px-8 md:pb-7 md:pt-16">
+ <footer className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#E9D7B8] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.62), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.08), transparent 40%),linear-gradient(125deg,#E9D7B8,#F4E8D7)'}}>
+ <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(150px,27vw,440px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.055]">CADI</div>
+ <div className="relative mx-auto max-w-6xl px-5 pb-7 pt-16 md:px-8 md:pb-9 md:pt-24">
   <div className="grid gap-7 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-10">
    <div>
-    <p className="text-[11px] font-black uppercase tracking-[.24em] text-[#0F3D47]/70">CADI TEXTIL / FABRICACIÓN PERUANA</p>
-    <h2 className="mt-4 max-w-2xl text-[clamp(36px,5vw,66px)] font-black leading-[.96] tracking-[-.065em]">Tu próxima idea, <span className="text-[#0F3D47]/55">la fabricamos.</span></h2>
+    <p className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[.24em] text-[#0F3D47]/70"><span aria-hidden="true" className="h-[2px] w-8 bg-[#0F3D47]"/>CADI TEXTIL / FABRICACIÓN PERUANA</p>
+    <h2 className="mt-5 max-w-2xl text-[clamp(44px,6vw,82px)] font-black leading-[.91] tracking-[-.075em]">Tu próxima idea, <span className="text-[#718B90]">la fabricamos.</span></h2>
     <p className="mt-4 max-w-lg text-sm leading-relaxed md:text-base">Medias de algodón peinado y deportivas para marcas, tiendas y emprendedores.</p>
    </div>
    <div className="flex flex-col gap-3 md:items-end">
     <p className="text-xs font-bold uppercase tracking-[.16em] text-[#0F3D47]/70">¿Tienes un proyecto en mente?</p>
-    <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero cotizar la fabricación de medias con Cadi Textil.')}`} target="_blank" rel="noopener noreferrer" className={`${button} w-full rounded-xl px-6 py-4 text-center text-base shadow-[0_8px_24px_rgba(201,166,107,.22)] sm:w-auto`}>Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
+    <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero cotizar la fabricación de medias con Cadi Textil.')}`} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#0F3D47] px-7 py-4 text-center text-base font-bold text-[#F4F8FA] shadow-[0_14px_28px_rgba(15,61,71,.24)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_36px_rgba(15,61,71,.30)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto">Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
    </div>
   </div>
   <div className="mt-9 h-[2px] w-full bg-gradient-to-r from-[#C9A66B] via-[#C9A66B]/55 to-transparent md:mt-11"/>
