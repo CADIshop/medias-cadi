@@ -139,22 +139,10 @@ function ModelosSelector() {
  </section>;
 }
 export default function CadiTextil(){
- const quoteRef=useRef(null);
- const footerRef=useRef(null);
- const [showFloatingQuote,setShowFloatingQuote]=useState(false);
+ const [showFloatingWhatsApp,setShowFloatingWhatsApp]=useState(false);
  useEffect(()=>{
-  if(typeof IntersectionObserver==='undefined')return;
-  const visible={quote:false,footer:false};
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.target===quoteRef.current)visible.quote=entry.isIntersecting;
-    if(entry.target===footerRef.current)visible.footer=entry.isIntersecting;
-   });
-   setShowFloatingQuote(!visible.quote&&!visible.footer);
-  },{threshold:0,rootMargin:'0px 0px -75px 0px'});
-  if(quoteRef.current)observer.observe(quoteRef.current);
-  if(footerRef.current)observer.observe(footerRef.current);
-  return ()=>observer.disconnect();
+  const timeout=window.setTimeout(()=>setShowFloatingWhatsApp(true),5000);
+  return ()=>window.clearTimeout(timeout);
  },[]);
  const [menu,setMenu]=useState(false);
  const [scrolled,setScrolled]=useState(false);
@@ -197,7 +185,7 @@ export default function CadiTextil(){
  <FabricationCarousel/>
  <div id="modelos" className="scroll-mt-[82px]"><ModelosSelector/></div>
  <GrosoresSection/>
- <section ref={quoteRef} id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
+ <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(120px,20vw,330px)] font-black leading-none tracking-[-.09em] text-white/[.045]">COTIZA</div>
   <div className="relative mx-auto grid max-w-6xl gap-9 px-5 py-16 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-14 md:px-8 md:py-24">
    <div className="relative">
@@ -245,7 +233,7 @@ export default function CadiTextil(){
  </section>
 
  </main>
- <footer ref={footerRef} className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.85), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.045), transparent 40%),linear-gradient(125deg,#F4F8FA,#F4F8FA)'}}>
+ <footer className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.85), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.045), transparent 40%),linear-gradient(125deg,#F4F8FA,#F4F8FA)'}}>
  <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(150px,27vw,440px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.055]">CADI</div>
  <div className="relative mx-auto max-w-6xl px-5 pb-7 pt-16 md:px-8 md:pb-9 md:pt-24">
   <div className="grid gap-7 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-10">
@@ -275,7 +263,7 @@ export default function CadiTextil(){
   </div>
  </div>
 </footer>
- {showFloatingQuote&&<a href="#cotizacion" aria-label="Ir al formulario de cotización" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 inline-flex -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-white/50 bg-[#C9A66B] px-7 py-3.5 text-sm font-black text-[#0F3D47] shadow-[0_12px_38px_rgba(15,61,71,.32)] backdrop-blur-sm transition-transform active:scale-[.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:hidden"><span aria-hidden="true">↗</span> Cotizar pedido</a>}
+ {showFloatingWhatsApp&&<a href={`https://wa.me/${phone}?text=${encodeURIComponent("Hola, quisiera información sobre las medias de Cadi Textil.")}`} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp" className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-[#25D366] text-white shadow-[0_10px_32px_rgba(0,0,0,.26)] transition-[transform,box-shadow] duration-200 hover:scale-105 hover:shadow-[0_14px_38px_rgba(0,0,0,.32)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F3D47] md:hidden"><svg aria-hidden="true" className="h-9 w-9" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.7 11.7 0 0 0 12.1 0C5.5 0 .2 5.2.2 11.7c0 2.1.6 4.2 1.7 6L0 24l6.5-1.7a12.1 12.1 0 0 0 5.6 1.4c6.6 0 11.9-5.2 11.9-11.7 0-3.1-1.2-6.1-3.5-8.5ZM12.1 21.7a10 10 0 0 1-5.1-1.4l-.4-.2-3.8 1 1-3.6-.3-.4a10 10 0 1 1 8.6 4.6Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5a9 9 0 0 1-1.6-2c-.2-.4 0-.6.2-.8l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.3 3.3 1.4 3.5c.2.2 2.5 3.9 6 5.3.8.3 1.4.5 1.9.6.8.1 1.6.1 2.2-.1.7-.2 1.8-.8 2.1-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg></a>}
  </div>;
 }
 createRoot(document.getElementById('root')).render(<CadiTextil/>);
