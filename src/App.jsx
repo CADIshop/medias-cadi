@@ -139,6 +139,23 @@ function ModelosSelector() {
  </section>;
 }
 export default function CadiTextil(){
+ const quoteRef=useRef(null);
+ const footerRef=useRef(null);
+ const [showFloatingQuote,setShowFloatingQuote]=useState(false);
+ useEffect(()=>{
+  if(typeof IntersectionObserver==='undefined')return;
+  const visible={quote:false,footer:false};
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.target===quoteRef.current)visible.quote=entry.isIntersecting;
+    if(entry.target===footerRef.current)visible.footer=entry.isIntersecting;
+   });
+   setShowFloatingQuote(!visible.quote&&!visible.footer);
+  },{threshold:0,rootMargin:'0px 0px -75px 0px'});
+  if(quoteRef.current)observer.observe(quoteRef.current);
+  if(footerRef.current)observer.observe(footerRef.current);
+  return ()=>observer.disconnect();
+ },[]);
  const [menu,setMenu]=useState(false);
  const [scrolled,setScrolled]=useState(false);
  useEffect(()=>{
@@ -170,21 +187,14 @@ export default function CadiTextil(){
  </motion.div>
  <motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.2}} className="relative z-20 max-w-[470px] md:mt-[245px] md:w-[40%]">
  <div className="mb-3 flex items-center gap-2"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#C9A66B] shadow-[0_0_0_5px_#C9A66B33]"/><p className="text-[11px] font-black uppercase tracking-[.17em] text-[#0F3D47]">6 diseños disponibles · Solo diciembre</p></div>
-   <h1 className="mt-2 max-w-[12ch] text-[clamp(40px,5vw,70px)] font-black leading-[.94] tracking-[-.065em]">¡Una oferta de locura!</h1>
- <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 md:max-w-[390px]">
- <div className="rounded-2xl border border-white/70 bg-white/65 px-4 py-3 shadow-[0_12px_30px_rgba(15,61,71,.10)] backdrop-blur-xl sm:px-5 sm:py-3"><p className="text-sm">1 par</p><p className="text-2xl font-black sm:text-3xl">S/ 15.00</p></div>
- <div className="rounded-2xl border border-white/70 bg-white/65 px-4 py-3 shadow-[0_12px_30px_rgba(15,61,71,.10)] backdrop-blur-xl sm:px-5 sm:py-3"><p className="text-sm">3 pares</p><p className="text-2xl font-black sm:text-3xl">S/ 25.00</p></div>
- <div className="col-span-2 rounded-2xl border border-[#C9A66B]/80 bg-[#C9A66B]/75 px-4 py-3 text-[#0F3D47] shadow-[0_14px_40px_rgba(15,61,71,.13)] backdrop-blur-md sm:px-5 sm:py-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black uppercase tracking-wider">1 docena</p><p className="text-xs font-bold">AHORRA 25%</p></div><div className="mt-1 flex flex-wrap items-baseline gap-x-4"><p className="text-4xl font-black tracking-tight sm:text-5xl">S/ 45.00</p><p className="text-sm line-through">S/ 60.00</p></div></div>
- </div>
+   <h1 className="mt-2 max-w-[12ch] text-[clamp(40px,5vw,70px)] font-black leading-[.94] tracking-[-.065em]">¡Navidad en cada paso!</h1>
+
  <p className="mt-4 text-sm font-semibold">Lima: desde 1 par · Provincias: desde 1 docena.</p>
  <a href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola, quiero conocer los 6 diseños de medias navideñas y realizar un pedido.')}`} target="_blank" rel="noopener noreferrer" className={`${button} mt-4 w-full sm:w-auto`}>Pedir por WhatsApp ↗</a>
  <p className="mt-3 text-xs leading-relaxed">Válido hasta el 31 de diciembre de 2026. Solo diseños navideños disponibles, no personalizables.</p>
  </motion.div>
  </div></section>
- <FabricationCarousel/>
- <div id="modelos" className="scroll-mt-[82px]"><ModelosSelector/></div>
- <GrosoresSection/>
- <section id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
+ <section ref={quoteRef} id="cotizacion" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F3D47] text-[#F4F8FA]" style={{backgroundImage:'radial-gradient(ellipse at 8% 12%, rgba(201,166,107,.17), transparent 44%),radial-gradient(ellipse at 85% 86%, rgba(110,168,177,.18), transparent 45%),linear-gradient(125deg,#0F3D47,#092B34)'}}>
   <div aria-hidden="true" className="pointer-events-none absolute right-[-2%] top-2 select-none text-[clamp(120px,20vw,330px)] font-black leading-none tracking-[-.09em] text-white/[.045]">COTIZA</div>
   <div className="relative mx-auto grid max-w-6xl gap-9 px-5 py-16 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-14 md:px-8 md:py-24">
    <div className="relative">
@@ -230,8 +240,12 @@ export default function CadiTextil(){
     </div>
   </div>
  </section>
+ <FabricationCarousel/>
+ <div id="modelos" className="scroll-mt-[82px]"><ModelosSelector/></div>
+ <GrosoresSection/>
+
  </main>
- <footer className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.85), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.045), transparent 40%),linear-gradient(125deg,#F4F8FA,#F4F8FA)'}}>
+ <footer ref={footerRef} className="relative isolate overflow-hidden border-t-[8px] border-[#C9A66B] bg-[#F4F8FA] text-[#0F3D47]" style={{backgroundImage:'radial-gradient(ellipse at 86% 15%, rgba(255,255,255,.85), transparent 48%),radial-gradient(ellipse at 6% 90%, rgba(15,61,71,.045), transparent 40%),linear-gradient(125deg,#F4F8FA,#F4F8FA)'}}>
  <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-2 select-none text-[clamp(150px,27vw,440px)] font-black leading-none tracking-[-.09em] text-[#0F3D47]/[.055]">CADI</div>
  <div className="relative mx-auto max-w-6xl px-5 pb-7 pt-16 md:px-8 md:pb-9 md:pt-24">
   <div className="grid gap-7 md:grid-cols-[1.3fr_.7fr] md:items-end md:gap-10">
@@ -261,6 +275,7 @@ export default function CadiTextil(){
   </div>
  </div>
 </footer>
+ {showFloatingQuote&&<a href="#cotizacion" aria-label="Ir al formulario de cotización" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 inline-flex -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-white/50 bg-[#C9A66B] px-7 py-3.5 text-sm font-black text-[#0F3D47] shadow-[0_12px_38px_rgba(15,61,71,.32)] backdrop-blur-sm transition-transform active:scale-[.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:hidden"><span aria-hidden="true">↗</span> Cotizar pedido</a>}
  </div>;
 }
 createRoot(document.getElementById('root')).render(<CadiTextil/>);
